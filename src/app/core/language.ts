@@ -9,7 +9,7 @@ export type Lang = 'en' | 'fr';
 /** Un texte écrit dans les deux langues. */
 export type Text = Record<Lang, string>;
 
-export const SITE_URL = 'https://radhwent.github.io';
+export const SITE_URL = 'https://radhwentrabelsi.github.io';
 
 /** La langue vient de l'adresse : / en anglais, /fr en français. */
 @Injectable({ providedIn: 'root' })
