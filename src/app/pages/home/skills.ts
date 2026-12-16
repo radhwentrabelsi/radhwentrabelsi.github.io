@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { SKILLS } from '../../content/profile';
+import { SKILLS, TOOLKIT } from '../../content/profile';
 import { PROJECTS } from '../../content/projects';
 import { Language } from '../../core/language';
 
@@ -43,7 +43,15 @@ import { Language } from '../../core/language';
         </tbody>
       </table>
     </div>
-    <p class="also">{{ ui().skills.also }}</p>
+    <h3>{{ ui().skills.all }}</h3>
+    <dl class="toolkit">
+      @for (group of toolkit; track group.name.en) {
+        <div>
+          <dt>{{ group.name[lang()] }}</dt>
+          <dd>{{ group.items[lang()] }}</dd>
+        </div>
+      }
+    </dl>
   `,
 })
 export class Skills {
@@ -52,4 +60,5 @@ export class Skills {
   protected readonly ui = this.language.ui;
   protected readonly projects = PROJECTS;
   protected readonly skills = SKILLS;
+  protected readonly toolkit = TOOLKIT;
 }

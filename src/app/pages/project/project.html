@@ -62,16 +62,21 @@
         <h2>{{ ui().project.shots }}</h2>
         <p class="note">{{ ui().project.shotsNote }}</p>
         <div class="grid" [class.single]="p.shots.length === 1">
-          @for (s of p.shots; track s.src) {
+          @for (s of p.shots; track s.src; let i = $index) {
             <figure>
-              <a [href]="s.src"
-                ><img
+              <button
+                type="button"
+                (click)="viewer.open(p.shots, i)"
+                [attr.aria-label]="ui().viewer.open + ', ' + s.caption[lang()]"
+              >
+                <img
                   [src]="s.src"
                   [width]="s.width"
                   [height]="s.height"
                   [alt]="s.caption[lang()]"
                   loading="lazy"
-              /></a>
+                />
+              </button>
               <figcaption>{{ s.caption[lang()] }}</figcaption>
             </figure>
           }

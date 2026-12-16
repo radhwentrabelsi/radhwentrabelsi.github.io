@@ -2,6 +2,7 @@ import { Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PROJECTS, bySlug } from '../../content/projects';
 import { Language } from '../../core/language';
+import { Viewer } from '../../core/viewer';
 import { Figure } from '../../figures/figure';
 import { NotFound } from '../not-found';
 
@@ -15,6 +16,7 @@ export class ProjectPage {
   /** Rempli par le routeur à partir de l'adresse. */
   readonly slug = input.required<string>();
 
+  protected readonly viewer = inject(Viewer);
   protected readonly language = inject(Language);
   protected readonly lang = this.language.current;
   protected readonly ui = this.language.ui;

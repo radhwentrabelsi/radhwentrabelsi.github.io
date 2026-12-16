@@ -1,4 +1,5 @@
 import { Text } from '../core/language';
+import { Picture } from '../core/viewer';
 
 export const LINKS = {
   email: 'radhwentrabelsi10@gmail.com',
@@ -7,7 +8,14 @@ export const LINKS = {
   cv: { en: 'cv/CV_Radhwen_Trabelsi_EN.pdf', fr: 'cv/CV_Radhwen_Trabelsi_FR.pdf' },
 };
 
-export const STEPS: { when: Text; title: Text; text: Text }[] = [
+export interface Step {
+  when: Text;
+  title: Text;
+  text?: Text;
+  points: Text[];
+}
+
+export const STEPS: Step[] = [
   {
     when: { en: 'August 2026', fr: 'Août 2026' },
     title: {
@@ -15,9 +23,27 @@ export const STEPS: { when: Text; title: Text; text: Text }[] = [
       fr: 'Stagiaire développeur full stack, VERMEG, Tunis',
     },
     text: {
-      en: 'A web application built from scratch, from analysis to delivery, and approved by my supervisor.',
-      fr: 'Une application web développée de zéro, de l’analyse à la livraison, et validée par mon encadrant.',
+      en: 'A software vendor for banking and insurance. I was supervised by a senior full-stack engineer and project manager.',
+      fr: 'Un éditeur de logiciels pour la banque et l’assurance. J’étais encadré par un ingénieur full stack senior, également chef de projet.',
     },
+    points: [
+      {
+        en: 'Designed and built, from scratch, a web application that transforms and exchanges data between a business software package and external systems.',
+        fr: 'Conception et développement, de zéro, d’une application web qui transforme et échange des données entre un progiciel métier et des systèmes externes.',
+      },
+      {
+        en: 'Worked on the whole cycle: needs, architecture, development, containers and delivery, with regular reviews.',
+        fr: 'Travail sur tout le cycle : besoin, architecture, développement, conteneurs et livraison, avec des points réguliers.',
+      },
+      {
+        en: 'Presented the result at the end of the month. The project was approved.',
+        fr: 'Présentation du résultat à la fin du mois. Le projet a été validé.',
+      },
+      {
+        en: 'Spring Boot, Angular, PostgreSQL, Docker and Git.',
+        fr: 'Spring Boot, Angular, PostgreSQL, Docker et Git.',
+      },
+    ],
   },
   {
     when: { en: 'Since 2024', fr: 'Depuis 2024' },
@@ -26,57 +52,126 @@ export const STEPS: { when: Text; title: Text; text: Text }[] = [
       fr: 'Licence en génie logiciel et systèmes d’information, IIT Sfax',
     },
     text: {
-      en: 'First year: 15.48/20, 12th of 184. Second year: 17.97/20, 1st of 156.',
-      fr: 'Première année : 15,48/20, 12e sur 184. Deuxième année : 17,97/20, 1er sur 156.',
+      en: 'From 12th of 184 students to 1st of 156 in one year.',
+      fr: 'De la 12e place sur 184 à la 1re sur 156 en un an.',
     },
+    points: [
+      {
+        en: 'First year, 2024-2025: 15.48/20, high honours, 12th of 184.',
+        fr: 'Première année, 2024-2025 : 15,48/20, mention Bien, 12e sur 184.',
+      },
+      {
+        en: 'Second year, 2025-2026: 17.97/20, highest honours, 1st of 156.',
+        fr: 'Deuxième année, 2025-2026 : 17,97/20, mention Très Bien, 1er sur 156.',
+      },
+      { en: 'Third year, 2026-2027: in progress.', fr: 'Troisième année, 2026-2027 : en cours.' },
+    ],
   },
   {
     when: { en: '2022 to 2023', fr: '2022 à 2023' },
     title: {
-      en: 'Administrative officer, Sowaco (textile)',
-      fr: 'Agent administratif, Sowaco (textile)',
+      en: 'Administrative officer, Sowaco (textile manufacturing), Sfax',
+      fr: 'Agent administratif, Sowaco (confection textile), Sfax',
     },
-    text: {
-      en: 'Contact for customers and suppliers, following each order until it closed.',
-      fr: 'Interlocuteur des clients et des fournisseurs, avec un suivi des commandes jusqu’à leur clôture.',
-    },
+    points: [
+      {
+        en: 'Contact for customers and suppliers, following orders and deadlines until they closed.',
+        fr: 'Interlocuteur des clients et des fournisseurs, avec un suivi des commandes et des délais jusqu’à leur clôture.',
+      },
+      {
+        en: 'Coordinated administrative files between management, customers and suppliers.',
+        fr: 'Coordination des dossiers administratifs entre la direction, les clients et les fournisseurs.',
+      },
+      {
+        en: 'What I kept from it: coordination, customer relations, managing risk and time.',
+        fr: 'Ce que j’en garde : la coordination, la relation client, la gestion des risques et du temps.',
+      },
+    ],
   },
   {
     when: { en: '2019 to 2021', fr: '2019 à 2021' },
     title: {
-      en: 'Administrative officer, Biogaz (gas cylinders)',
-      fr: 'Agent administratif, Biogaz (bouteilles de gaz)',
+      en: 'Administrative officer, Biogaz (gas cylinder sales), Sfax',
+      fr: 'Agent administratif, Biogaz (vente de bouteilles de gaz), Sfax',
     },
-    text: {
-      en: 'Orders, deliveries, complaints and invoicing.',
-      fr: 'Commandes, livraisons, réclamations et facturation.',
-    },
+    points: [
+      {
+        en: 'Handled customer requests, orders, deliveries and complaints.',
+        fr: 'Traitement des demandes, des commandes, des livraisons et des réclamations des clients.',
+      },
+      {
+        en: 'Followed sales and invoicing, and planned each day to meet delivery times.',
+        fr: 'Suivi des ventes et de la facturation, et planification de chaque journée pour tenir les délais de livraison.',
+      },
+      {
+        en: 'What I kept from it: a sense of responsibility.',
+        fr: 'Ce que j’en garde : le sens des responsabilités.',
+      },
+    ],
   },
   {
     when: { en: '2017 to 2018', fr: '2017 à 2018' },
     title: {
       en: 'One year of management studies, FSEG Sfax',
-      fr: 'Une année de gestion, FSEG Sfax',
+      fr: 'Une année de sciences de gestion, FSEG Sfax',
     },
     text: {
-      en: 'After a baccalaureate in mathematics.',
-      fr: 'Après un baccalauréat en mathématiques.',
+      en: 'Economics, accounting and management.',
+      fr: 'Économie, comptabilité et management.',
     },
+    points: [],
+  },
+  {
+    when: { en: '2017', fr: '2017' },
+    title: {
+      en: 'Baccalaureate in mathematics, Habib Maazoun High School, Sfax',
+      fr: 'Baccalauréat en mathématiques, lycée Habib Maazoun, Sfax',
+    },
+    text: {
+      en: 'Mathematics, physics, computer science, with Spanish as an option.',
+      fr: 'Mathématiques, physique, informatique, avec l’espagnol en option.',
+    },
+    points: [],
   },
 ];
 
-export const LANGUAGES: Text[] = [
-  { en: 'French, C1 (TCF, 572/699)', fr: 'Français, C1 (TCF, 572/699)' },
-  { en: 'English, B2', fr: 'Anglais, B2' },
-  { en: 'Arabic, native', fr: 'Arabe, langue maternelle' },
-  { en: 'Spanish, A2', fr: 'Espagnol, A2' },
+/** Niveaux du cadre européen, dans l'ordre : écouter, lire, parler, échanger, écrire. */
+export const LANGUAGES: { name: Text; levels: string[]; proof?: Text }[] = [
+  {
+    name: { en: 'French', fr: 'Français' },
+    levels: ['C2', 'C1', 'B2', 'B2', 'B2'],
+    proof: { en: 'TCF, November 2026: C1, 572/699', fr: 'TCF, novembre 2026 : C1, 572/699' },
+  },
+  {
+    name: { en: 'English', fr: 'Anglais' },
+    levels: ['B2', 'B2', 'B2', 'B2', 'B2'],
+    proof: { en: 'B2 certificate from my institute', fr: 'Attestation B2 de mon institut' },
+  },
+  { name: { en: 'Spanish', fr: 'Espagnol' }, levels: ['A2', 'A2', 'A2', 'A2', 'A2'] },
 ];
 
-export const CERTIFICATIONS = [
-  'Fortinet NSE 1, NSE 2',
-  'Scrum Fundamentals (SFC)',
-  'Scrum for Operations and DevOps (SODFC)',
-  'Kanban Essentials (KEC)',
+export const ACTIVITIES: { title: Text; text: Text }[] = [
+  {
+    title: { en: 'Private tutoring', fr: 'Cours particuliers' },
+    text: {
+      en: 'I teach mathematics and computer science to secondary school pupils.',
+      fr: 'J’enseigne les mathématiques et l’informatique à des élèves du secondaire.',
+    },
+  },
+  {
+    title: { en: 'STUDENT-INNOV-2 hackathon', fr: 'Hackathon STUDENT-INNOV-2' },
+    text: {
+      en: 'Student innovation hackathon of the ICICE 2026 conference, Hammamet, 21 and 22 December 2026.',
+      fr: 'Hackathon d’innovation étudiante de la conférence ICICE 2026, Hammamet, 21 et 22 décembre 2026.',
+    },
+  },
+  {
+    title: { en: 'Theatre and short film', fr: 'Théâtre et court métrage' },
+    text: {
+      en: 'Competitions run by the languages department of my institute.',
+      fr: 'Concours du département des langues de mon institut.',
+    },
+  },
 ];
 
 export const AWARDS: Text[] = [
@@ -120,3 +215,67 @@ export const SKILLS: { name: Text; projects: string[] }[] = [
   { name: { en: 'C#, ASP.NET Core', fr: 'C#, ASP.NET Core' }, projects: ['techshop'] },
   { name: { en: 'PHP', fr: 'PHP' }, projects: ['iit-clubs'] },
 ];
+
+/** Toutes les compétences, par famille. */
+export const TOOLKIT: { name: Text; items: Text }[] = [
+  {
+    name: { en: 'Programming languages', fr: 'Langages' },
+    items: {
+      en: 'Java, Python, C#, TypeScript, JavaScript, PHP, SQL',
+      fr: 'Java, Python, C#, TypeScript, JavaScript, PHP, SQL',
+    },
+  },
+  {
+    name: { en: 'Frameworks', fr: 'Frameworks' },
+    items: {
+      en: 'Spring Boot, Spring Cloud, ASP.NET Core MVC, Angular, React, Flutter, JavaFX',
+      fr: 'Spring Boot, Spring Cloud, ASP.NET Core MVC, Angular, React, Flutter, JavaFX',
+    },
+  },
+  {
+    name: { en: 'Databases', fr: 'Bases de données' },
+    items: {
+      en: 'PostgreSQL, Oracle, SQL Server, MySQL, MariaDB, MongoDB, database modelling',
+      fr: 'PostgreSQL, Oracle, SQL Server, MySQL, MariaDB, MongoDB, modélisation',
+    },
+  },
+  {
+    name: { en: 'Artificial intelligence', fr: 'Intelligence artificielle' },
+    items: {
+      en: 'scikit-learn, pandas, NumPy, Jupyter, Hugging Face Transformers, LangChain, retrieval-augmented generation (RAG), local models with Ollama, Gemini API, prompt engineering, Streamlit',
+      fr: 'scikit-learn, pandas, NumPy, Jupyter, Hugging Face Transformers, LangChain, génération augmentée par recherche (RAG), modèles locaux avec Ollama, API Gemini, prompt engineering, Streamlit',
+    },
+  },
+  {
+    name: { en: 'Data and cloud', fr: 'Data et cloud' },
+    items: {
+      en: 'Data warehouses, ETL, OLAP, business intelligence, Hadoop, XML and JSON, virtualisation and cloud',
+      fr: 'Entrepôts de données, ETL, OLAP, business intelligence, Hadoop, XML et JSON, virtualisation et cloud',
+    },
+  },
+  {
+    name: { en: 'Architecture', fr: 'Architecture' },
+    items: {
+      en: 'Microservices, REST APIs, web services (SOA), UML design',
+      fr: 'Microservices, API REST, services web (SOA), conception UML',
+    },
+  },
+  {
+    name: { en: 'Quality and tools', fr: 'Qualité et outils' },
+    items: {
+      en: 'JUnit, xUnit, Testcontainers, Postman, Swagger and OpenAPI, GitHub Actions, Docker, Git, Maven, Linux (Ubuntu, Debian)',
+      fr: 'JUnit, xUnit, Testcontainers, Postman, Swagger et OpenAPI, GitHub Actions, Docker, Git, Maven, Linux (Ubuntu, Debian)',
+    },
+  },
+  {
+    name: { en: 'Working methods', fr: 'Méthodes de travail' },
+    items: { en: 'Scrum, Kanban', fr: 'Scrum, Kanban' },
+  },
+];
+
+export const MERIT: Picture = {
+  src: 'certificates/merit.webp',
+  width: 1400,
+  height: 988,
+  caption: { en: 'Certificate of merit, 2024-2025', fr: 'Certificat de mérite, 2024-2025' },
+};

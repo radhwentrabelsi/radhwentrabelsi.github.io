@@ -2,10 +2,28 @@
   margin: -0.8rem 0 1.6rem;
   color: var(--mute);
 }
-.also {
+h3 {
+  margin: 3.5rem 0 0.8rem;
+  font-size: 1.75rem;
+  font-weight: 750;
+  font-stretch: 110%;
+}
+.toolkit {
+  margin: 0;
+}
+.toolkit div {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 0.2rem 2rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.toolkit dt {
+  font-weight: 700;
+}
+.toolkit dd {
+  margin: 0;
   max-width: 68ch;
-  margin: 1.8rem 0 0;
-  color: var(--mute);
 }
 .scroll {
   position: relative;
@@ -64,6 +82,9 @@ tbody tr:last-child > * {
 
 /* Sur téléphone, le tableau devient une liste : la compétence, puis ses projets. */
 @media (max-width: 56rem) {
+  .toolkit div {
+    grid-template-columns: minmax(0, 1fr);
+  }
   table {
     min-width: 0;
   }

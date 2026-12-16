@@ -1,16 +1,10 @@
 import { Text } from '../core/language';
+import { Picture } from '../core/viewer';
 
 /** Couleur d'un projet : elle le suit du bandeau d'accueil au tableau des compétences. */
 export type Hue = 'amber' | 'mint' | 'blue' | 'rose' | 'lilac' | 'neutral';
 
 export type FigureName = 'f1' | 'services' | 'rules' | 'roles' | 'deadlines';
-
-export interface Shot {
-  src: string;
-  width: number;
-  height: number;
-  caption: Text;
-}
 
 export interface Project {
   slug: string;
@@ -30,5 +24,5 @@ export interface Project {
   choices: { title: Text; text: Text }[];
   result: Text;
   limits: Text;
-  shots: Shot[];
+  shots: Picture[];
 }

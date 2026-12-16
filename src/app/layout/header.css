@@ -68,6 +68,10 @@ nav,
 }
 
 @media (max-width: 52rem) {
+  /* Les six liens ne tiennent pas sur une ligne de téléphone. */
+  .wide {
+    display: none;
+  }
   :host {
     position: static;
   }

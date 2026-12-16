@@ -16,7 +16,12 @@ import { Theme } from '../core/theme';
       }
       <nav>
         @for (id of sections; track id) {
-          <a [routerLink]="language.home()" [fragment]="id">{{ ui().nav[id] }}</a>
+          <a
+            [routerLink]="language.home()"
+            [fragment]="id"
+            [class.wide]="id === 'certificates' || id === 'studies'"
+            >{{ ui().nav[id] }}</a
+          >
         }
       </nav>
       <div class="tools">
@@ -36,7 +41,14 @@ export class Header {
   protected readonly theme = inject(Theme);
   protected readonly ui = this.language.ui;
   protected readonly links = LINKS;
-  protected readonly sections = ['projects', 'skills', 'path', 'contact'] as const;
+  protected readonly sections = [
+    'projects',
+    'skills',
+    'studies',
+    'certificates',
+    'path',
+    'contact',
+  ] as const;
 
   protected other(): string {
     return this.language.current() === 'fr' ? 'en' : 'fr';

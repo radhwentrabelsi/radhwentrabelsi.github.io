@@ -4,7 +4,14 @@ const en = {
   description:
     'Portfolio of Radhwen Trabelsi, software engineering student at IIT Sfax, 1st of 156. Machine learning, microservices and full-stack projects.',
   skip: 'Skip to content',
-  nav: { projects: 'Projects', skills: 'Skills', path: 'Path', contact: 'Contact' },
+  nav: {
+    projects: 'Projects',
+    skills: 'Skills',
+    studies: 'Studies',
+    certificates: 'Certificates',
+    path: 'Path',
+    contact: 'Contact',
+  },
   otherLang: 'Français',
   darkMode: 'Dark mode',
   lightMode: 'Light mode',
@@ -32,14 +39,30 @@ const en = {
     title: 'Skills, and where I used them',
     help: 'Each dot is a project whose code you can open.',
     skill: 'Skill',
-    also: 'I have also studied Hadoop, data warehouses and OLAP, SOA web services, Flutter, UML design, and networks and security, as part of my degree.',
+    all: 'Everything I work with',
+  },
+  studies: {
+    title: 'What I study',
+    intro:
+      'A three-year degree, 180 ECTS credits. Here is every course in the official programme, grouped by field.',
+    note: 'Courses in italics belong to the third year, in progress.',
+  },
+  certificates: {
+    title: 'Certificates',
+    help: 'Click a certificate to read it.',
+    exam: 'Exam passed',
+    course: 'Course completed',
+    number: 'certificate',
   },
   path: {
     title: 'Path',
     intro:
       'Before software, I worked in offices, following orders, deliveries and invoices. Now I build the tools that do that work.',
     languages: 'Languages',
-    certifications: 'Certifications',
+    skills: ['Listening', 'Reading', 'Speaking', 'Conversation', 'Writing'],
+    native: 'Arabic is my mother tongue.',
+    scale: 'European scale, from A1 (beginner) to C2 (mastery).',
+    beyond: 'Beyond class',
     awards: 'Distinctions',
   },
   contact: {
@@ -62,6 +85,7 @@ const en = {
     next: 'Next project',
     all: 'All projects',
   },
+  viewer: { previous: 'Previous', next: 'Next', close: 'Close', open: 'Enlarge' },
   notFound: {
     title: 'This page does not exist',
     text: 'The address may have changed. All the projects are on the home page.',
@@ -101,7 +125,14 @@ const fr: Ui = {
   description:
     'Portfolio de Radhwen Trabelsi, étudiant en génie logiciel à l’IIT de Sfax, 1er sur 156. Projets de machine learning, de microservices et full stack.',
   skip: 'Aller au contenu',
-  nav: { projects: 'Projets', skills: 'Compétences', path: 'Parcours', contact: 'Contact' },
+  nav: {
+    projects: 'Projets',
+    skills: 'Compétences',
+    studies: 'Formation',
+    certificates: 'Certificats',
+    path: 'Parcours',
+    contact: 'Contact',
+  },
   otherLang: 'English',
   darkMode: 'Mode sombre',
   lightMode: 'Mode clair',
@@ -129,14 +160,30 @@ const fr: Ui = {
     title: 'Mes compétences, et où je les ai utilisées',
     help: 'Chaque point est un projet dont vous pouvez ouvrir le code.',
     skill: 'Compétence',
-    also: 'J’ai aussi étudié pendant ma licence Hadoop, les entrepôts de données et l’OLAP, les services web SOA, Flutter, la conception UML, ainsi que les réseaux et la sécurité.',
+    all: 'Tout ce que j’utilise',
+  },
+  studies: {
+    title: 'Ma formation',
+    intro:
+      'Une licence en trois ans, 180 crédits ECTS. Voici toutes les matières du programme officiel, regroupées par domaine.',
+    note: 'Les matières en italique sont celles de la troisième année, en cours.',
+  },
+  certificates: {
+    title: 'Certificats',
+    help: 'Cliquez sur un certificat pour le lire.',
+    exam: 'Examen réussi',
+    course: 'Cours terminé',
+    number: 'certificat',
   },
   path: {
     title: 'Parcours',
     intro:
       'Avant le logiciel, j’ai travaillé dans des bureaux, à suivre des commandes, des livraisons et des factures. Aujourd’hui, je construis les outils qui font ce travail.',
     languages: 'Langues',
-    certifications: 'Certifications',
+    skills: ['Écouter', 'Lire', 'Parler', 'Échanger', 'Écrire'],
+    native: 'L’arabe est ma langue maternelle.',
+    scale: 'Échelle européenne, de A1 (débutant) à C2 (maîtrise).',
+    beyond: 'En dehors des cours',
     awards: 'Distinctions',
   },
   contact: {
@@ -159,6 +206,7 @@ const fr: Ui = {
     next: 'Projet suivant',
     all: 'Tous les projets',
   },
+  viewer: { previous: 'Précédent', next: 'Suivant', close: 'Fermer', open: 'Agrandir' },
   notFound: {
     title: 'Cette page n’existe pas',
     text: 'L’adresse a peut-être changé. Tous les projets sont sur la page d’accueil.',

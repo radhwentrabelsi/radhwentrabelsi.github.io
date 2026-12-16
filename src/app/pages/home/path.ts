@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
-import { AWARDS, CERTIFICATIONS, LANGUAGES, STEPS } from '../../content/profile';
+import { ACTIVITIES, AWARDS, LANGUAGES, MERIT, STEPS } from '../../content/profile';
 import { Language } from '../../core/language';
+import { Viewer } from '../../core/viewer';
 
 @Component({
   selector: 'app-path',
@@ -9,38 +10,74 @@ import { Language } from '../../core/language';
     <h2>{{ ui().path.title }}</h2>
     <p class="intro">{{ ui().path.intro }}</p>
 
-    <div class="columns">
-      <ol>
-        @for (step of steps; track step.when.en) {
-          <li>
-            <span class="when">{{ step.when[lang()] }}</span>
-            <div>
-              <h3>{{ step.title[lang()] }}</h3>
+    <ol>
+      @for (step of steps; track step.when.en) {
+        <li>
+          <span class="when">{{ step.when[lang()] }}</span>
+          <div>
+            <h3>{{ step.title[lang()] }}</h3>
+            @if (step.text) {
               <p>{{ step.text[lang()] }}</p>
-            </div>
-          </li>
-        }
-      </ol>
+            }
+            @if (step.points.length) {
+              <ul>
+                @for (point of step.points; track point.en) {
+                  <li>{{ point[lang()] }}</li>
+                }
+              </ul>
+            }
+          </div>
+        </li>
+      }
+    </ol>
 
-      <div class="facts">
-        <h3>{{ ui().path.languages }}</h3>
-        <ul>
-          @for (l of languages; track l.en) {
-            <li>{{ l[lang()] }}</li>
+    <h3 class="part">{{ ui().path.languages }}</h3>
+    <p class="scale">{{ ui().path.native }} {{ ui().path.scale }}</p>
+    <div class="languages">
+      @for (l of languages; track l.name.en) {
+        <div>
+          <h4>{{ l.name[lang()] }}</h4>
+          <dl>
+            @for (level of l.levels; track $index) {
+              <div>
+                <dt>{{ ui().path.skills[$index] }}</dt>
+                <dd>{{ level }}</dd>
+              </div>
+            }
+          </dl>
+          @if (l.proof) {
+            <p>{{ l.proof[lang()] }}</p>
           }
-        </ul>
-        <h3>{{ ui().path.certifications }}</h3>
-        <ul>
-          @for (c of certifications; track c) {
-            <li>{{ c }}</li>
-          }
-        </ul>
-        <h3>{{ ui().path.awards }}</h3>
-        <ul>
-          @for (a of awards; track a.en) {
-            <li>{{ a[lang()] }}</li>
-          }
-        </ul>
+        </div>
+      }
+    </div>
+
+    <div class="pair">
+      <div>
+        <h3 class="part">{{ ui().path.beyond }}</h3>
+        @for (a of activities; track a.title.en) {
+          <h4>{{ a.title[lang()] }}</h4>
+          <p>{{ a.text[lang()] }}</p>
+        }
+      </div>
+      <div>
+        <h3 class="part">{{ ui().path.awards }}</h3>
+        @for (a of awards; track a.en) {
+          <p>{{ a[lang()] }}</p>
+        }
+        <button
+          type="button"
+          (click)="viewer.open([merit], 0)"
+          [attr.aria-label]="ui().viewer.open + ', ' + merit.caption[lang()]"
+        >
+          <img
+            [src]="merit.src"
+            [width]="merit.width"
+            [height]="merit.height"
+            alt=""
+            loading="lazy"
+          />
+        </button>
       </div>
     </div>
   `,
@@ -51,6 +88,8 @@ export class Path {
   protected readonly ui = this.language.ui;
   protected readonly steps = STEPS;
   protected readonly languages = LANGUAGES;
-  protected readonly certifications = CERTIFICATIONS;
+  protected readonly activities = ACTIVITIES;
   protected readonly awards = AWARDS;
+  protected readonly merit = MERIT;
+  protected readonly viewer = inject(Viewer);
 }
