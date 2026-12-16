@@ -31,29 +31,38 @@ import { Viewer } from '../../core/viewer';
       }
     </ol>
 
-    <h3 class="part">{{ ui().path.languages }}</h3>
+    <h3 class="sub">{{ ui().path.languages }}</h3>
     <p class="scale">{{ ui().path.native }} {{ ui().path.scale }}</p>
-    <div class="languages">
-      @for (l of languages; track l.name.en) {
-        <div>
-          <h4>{{ l.name[lang()] }}</h4>
-          <dl>
-            @for (level of l.levels; track $index) {
-              <div>
-                <dt>{{ ui().path.skills[$index] }}</dt>
-                <dd>{{ level }}</dd>
-              </div>
-            }
-          </dl>
-          @if (l.proof) {
-            <p>{{ l.proof[lang()] }}</p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">
+            <span class="sr">{{ ui().path.languages }}</span>
+          </th>
+          @for (l of languages; track l.name.en) {
+            <th scope="col">{{ l.name[lang()] }}</th>
           }
-        </div>
+        </tr>
+      </thead>
+      <tbody>
+        @for (skill of ui().path.skills; track $index; let i = $index) {
+          <tr>
+            <th scope="row">{{ skill }}</th>
+            @for (l of languages; track l.name.en) {
+              <td>{{ l.levels[i] }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+    @for (l of languages; track l.name.en) {
+      @if (l.proof) {
+        <p>{{ l.name[lang()] }}, {{ l.proof[lang()] }}</p>
       }
-    </div>
+    }
 
-    <h3 class="part">{{ ui().path.awards }}</h3>
-    <div class="awards">
+    <h3 class="sub">{{ ui().path.awards }}</h3>
+    <div class="gallery">
       @for (a of awards; track a.picture.src) {
         <div>
           <button
@@ -75,8 +84,8 @@ import { Viewer } from '../../core/viewer';
       }
     </div>
 
-    <h3 class="part">{{ ui().path.beyond }}</h3>
-    <div class="awards">
+    <h3 class="sub">{{ ui().path.beyond }}</h3>
+    <div class="gallery">
       @for (a of events; track a.picture.src) {
         <div>
           <button

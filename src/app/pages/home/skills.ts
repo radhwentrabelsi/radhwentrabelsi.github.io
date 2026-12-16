@@ -43,7 +43,7 @@ import { Language } from '../../core/language';
         </tbody>
       </table>
     </div>
-    <h3>{{ ui().skills.all }}</h3>
+    <h3 class="sub">{{ ui().skills.all }}</h3>
     <dl class="toolkit">
       @for (group of toolkit; track group.name.en) {
         <div>

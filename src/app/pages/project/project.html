@@ -1,7 +1,7 @@
 @if (project(); as p) {
   <article class="wrap">
     <header class="plate" [attr.data-hue]="p.hue" [style.view-transition-name]="'plate-' + p.slug">
-      <div class="title" [class.alone]="!p.figure">
+      <div class="title">
         <h1>{{ p.name }}</h1>
         <p class="pitch">{{ p.pitch[lang()] }}</p>
         <p class="links">
@@ -11,9 +11,7 @@
           <a [href]="p.code">{{ ui().projects.code }}</a>
         </p>
       </div>
-      @if (p.figure; as figure) {
-        <app-figure [name]="figure" />
-      }
+      <app-figure [name]="p.figure" />
     </header>
 
     <div class="body">

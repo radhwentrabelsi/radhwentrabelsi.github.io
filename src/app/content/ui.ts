@@ -12,6 +12,7 @@ const en = {
     path: 'Path',
     contact: 'Contact',
   },
+  menu: 'Menu',
   otherLang: 'Français',
   darkMode: 'Dark mode',
   lightMode: 'Light mode',
@@ -114,6 +115,21 @@ const en = {
     deadlines: 'Days allowed to fix a flaw, by severity',
     severities: ['Low', 'Medium', 'High', 'Critical'],
     halved: 'Halved when the machine is in production.',
+    question: 'What is a hash table?',
+    levels: ['Beginner', 'Intermediate', 'Advanced'],
+    task: 'The answer becomes a study task',
+    sale: 'An item sold for 1,190 dinars, tax included',
+    invoice: [
+      ['Net price', '1,000.000'],
+      ['VAT, 19%', '190.000'],
+      ['Stamp duty', '1.000'],
+    ],
+    total: ['To pay', '1,191.000 TND'],
+    approval: [
+      ['Club leader', 'proposes an event'],
+      ['Administrator', 'approves or refuses'],
+    ],
+    published: ['Published', 'students sign up'],
   },
 };
 
@@ -132,6 +148,7 @@ const fr: Ui = {
     path: 'Parcours',
     contact: 'Contact',
   },
+  menu: 'Menu',
   otherLang: 'English',
   darkMode: 'Mode sombre',
   lightMode: 'Mode clair',
@@ -234,6 +251,21 @@ const fr: Ui = {
     deadlines: 'Jours accordés pour corriger une faille, selon sa gravité',
     severities: ['Faible', 'Moyenne', 'Élevée', 'Critique'],
     halved: 'Divisés par deux si la machine est en production.',
+    question: 'C’est quoi, une table de hachage ?',
+    levels: ['Débutant', 'Intermédiaire', 'Avancé'],
+    task: 'La réponse devient une tâche',
+    sale: 'Un article vendu 1 190 dinars, taxes comprises',
+    invoice: [
+      ['Prix hors taxes', '1 000,000'],
+      ['TVA, 19 %', '190,000'],
+      ['Timbre fiscal', '1,000'],
+    ],
+    total: ['À payer', '1 191,000 DT'],
+    approval: [
+      ['Responsable de club', 'propose un événement'],
+      ['Administrateur', 'accepte ou refuse'],
+    ],
+    published: ['Publié', 'les étudiants s’inscrivent'],
   },
 };
 

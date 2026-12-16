@@ -1,4 +1,5 @@
 :host {
+  container-type: inline-size;
   display: block;
   font-size: 1rem;
   line-height: 1.3;
@@ -124,12 +125,81 @@ dd.best .bar {
   border-radius: 6px 6px 1.5rem 1.5rem;
 }
 
-@media (max-width: 26rem) {
+.levels {
+  display: flex;
+  gap: 0.4rem;
+  font-size: 0.94rem;
+}
+.levels .box {
+  flex: auto;
+}
+.levels .box {
+  padding-inline: 0.2rem;
+}
+.lines {
+  display: grid;
+  gap: 0.6rem;
+}
+.amount {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Schéma étroit (téléphone ou petite carte) : le libellé passe au-dessus, la barre garde toute la largeur. */
+@container (max-width: 27rem) {
+  .bars {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+  .bars dd {
+    margin-bottom: 0.45rem;
+  }
+  .bar {
+    height: 1.1rem;
+  }
+  .value {
+    text-align: right;
+  }
+  .chain {
+    margin-inline: 0.5rem 0;
+    gap: 0.8rem;
+  }
+  .chain .row,
+  .stack > .row:not(:has(.amount)) {
+    flex-direction: column;
+  }
   .services {
     font-size: 0.8rem;
     gap: 0.3rem;
   }
-  .box {
-    padding-inline: 0.7rem;
+  .levels {
+    font-size: 0.82rem;
   }
+  .box {
+    padding-inline: 0.8rem;
+  }
+  .levels .box,
+  .services .box {
+    padding-inline: 0.1rem;
+  }
+}
+@container (max-width: 16rem) {
+  .services {
+    font-size: 0.66rem;
+    gap: 0.2rem;
+  }
+  .levels {
+    font-size: 0.72rem;
+    gap: 0.25rem;
+  }
+  .roles {
+    font-size: 0.8rem;
+  }
+  .roles .box {
+    padding-inline: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+b {
+  font-weight: 700;
 }

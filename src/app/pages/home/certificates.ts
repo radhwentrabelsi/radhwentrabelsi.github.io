@@ -9,7 +9,7 @@ import { Picture, Viewer } from '../../core/viewer';
   template: `
     <h2>{{ ui().certificates.title }}</h2>
     <p class="help">{{ ui().certificates.help }}</p>
-    <ul>
+    <ul class="gallery">
       @for (c of certificates; track c.name.en) {
         <li>
           <button
@@ -32,7 +32,7 @@ import { Picture, Viewer } from '../../core/viewer';
               />
             }
           </button>
-          <h3>{{ c.name[lang()] }}</h3>
+          <h4>{{ c.name[lang()] }}</h4>
           <p>{{ c.issuer }}, {{ c.date[lang()] }}</p>
           <p class="proof">{{ proof(c) }}</p>
         </li>

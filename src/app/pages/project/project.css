@@ -8,13 +8,9 @@ article {
   align-items: center;
   padding: clamp(1.5rem, 4.5vw, 4rem);
 }
-.alone {
-  grid-column: 1 / -1;
-  max-width: 44rem;
-}
 h1 {
   margin: 0;
-  font-size: clamp(2.3rem, 5vw, 4.2rem);
+  font-size: clamp(1.8rem, 1rem + 3.4vw, 4.2rem);
   line-height: 1;
   font-weight: 800;
   font-stretch: 118%;
@@ -156,7 +152,7 @@ figcaption {
   color: var(--mute);
 }
 
-@media (max-width: 56rem) {
+@media (max-width: 64rem) {
   .plate,
   .body {
     grid-template-columns: minmax(0, 1fr);

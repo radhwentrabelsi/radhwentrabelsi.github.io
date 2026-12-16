@@ -33,6 +33,7 @@ dd {
 .ects {
   font-weight: 700;
   white-space: nowrap;
+  text-align: right;
   font-variant-numeric: tabular-nums;
 }
 ul {
@@ -56,7 +57,7 @@ li:not(:last-child)::after {
   margin: 0.6rem 0 0;
   color: var(--mute);
 }
-@media (max-width: 56rem) {
+@media (max-width: 64rem) {
   dl > div {
     grid-template-columns: minmax(0, 1fr);
   }

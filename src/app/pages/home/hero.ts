@@ -7,8 +7,8 @@ import { Language } from '../../core/language';
   template: `
     <div class="headline">
       <h1>Radhwen<br />TRABELSI</h1>
-      <p>{{ ui().hero.role }}</p>
     </div>
+    <p class="role">{{ ui().hero.role }}</p>
 
     <div class="intro">
       <img src="portrait.webp" width="250" height="250" [alt]="ui().hero.portrait" />

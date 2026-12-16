@@ -2,16 +2,17 @@ import { Text } from '../core/language';
 import { Picture } from '../core/viewer';
 
 /** Couleur d'un projet : elle le suit du bandeau d'accueil au tableau des compétences. */
-export type Hue = 'amber' | 'mint' | 'blue' | 'rose' | 'lilac' | 'neutral';
+export type Hue = 'amber' | 'mint' | 'blue' | 'rose' | 'lilac' | 'sky' | 'peach' | 'olive';
 
-export type FigureName = 'f1' | 'services' | 'rules' | 'roles' | 'deadlines';
+export type FigureName =
+  'f1' | 'services' | 'rules' | 'roles' | 'deadlines' | 'levels' | 'invoice' | 'approval';
 
 export interface Project {
   slug: string;
   name: string;
   hue: Hue;
-  /** Les projets mis en avant ont un bandeau coloré et un schéma sur l'accueil. */
-  figure?: FigureName;
+  /** Le schéma affiché sur la carte et en tête de la page du projet. */
+  figure: FigureName;
   pitch: Text;
   detail: Text;
   context: Text;

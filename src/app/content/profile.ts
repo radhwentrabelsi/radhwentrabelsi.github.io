@@ -140,12 +140,12 @@ export const LANGUAGES: { name: Text; levels: string[]; proof?: Text }[] = [
   {
     name: { en: 'French', fr: 'Français' },
     levels: ['C2', 'C1', 'B2', 'B2', 'B2'],
-    proof: { en: 'TCF, November 2026: C1, 572/699', fr: 'TCF, novembre 2026 : C1, 572/699' },
+    proof: { en: 'C1 at the TCF, 572/699, November 2026', fr: 'C1 au TCF, 572/699, novembre 2026' },
   },
   {
     name: { en: 'English', fr: 'Anglais' },
     levels: ['B2', 'B2', 'B2', 'B2', 'B2'],
-    proof: { en: 'B2 certificate from my institute', fr: 'Attestation B2 de mon institut' },
+    proof: { en: 'B2 certificate from my institute', fr: 'attestation B2 de mon institut' },
   },
   { name: { en: 'Spanish', fr: 'Espagnol' }, levels: ['A2', 'A2', 'A2', 'A2', 'A2'] },
 ];

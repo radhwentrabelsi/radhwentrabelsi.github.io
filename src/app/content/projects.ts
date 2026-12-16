@@ -450,12 +450,16 @@ export const PROJECTS: Project[] = [
   {
     slug: 'skillup',
     name: 'SkillUp',
-    hue: 'neutral',
+    hue: 'sky',
+    figure: 'levels',
     pitch: t(
-      'A study planner with a book catalogue and an AI assistant that explains at three levels. React.',
-      'Un planning de révisions avec un catalogue de livres et un assistant IA qui explique à trois niveaux. React.',
+      'A study planner with a book catalogue and an AI assistant that explains at three levels.',
+      'Un planning de révisions avec un catalogue de livres et un assistant IA qui explique à trois niveaux.',
     ),
-    detail: t('', ''),
+    detail: t(
+      'Six pages that work on any screen, with no account to create. Team of two, React and the Gemini API.',
+      'Six pages pour tous les écrans, sans compte à créer. En binôme, React et l’API Gemini.',
+    ),
     context: t('Web frameworks course, IIT, 2026', 'Module Frameworks Web, IIT, 2026'),
     team: t('Two students', 'Deux étudiants'),
     stack: ['React 19', 'Vite', 'React Router', 'Gemini API', 'Open Library API'],
@@ -523,12 +527,16 @@ export const PROJECTS: Project[] = [
   {
     slug: 'techshop',
     name: 'TechShop',
-    hue: 'neutral',
+    hue: 'peach',
+    figure: 'invoice',
     pitch: t(
-      'A computer store: online shop, back office and invoices that follow Tunisian tax rules. ASP.NET Core.',
-      'Un magasin d’informatique : boutique en ligne, back-office et factures conformes aux règles fiscales tunisiennes. ASP.NET Core.',
+      'A computer store: online shop, back office and invoices that follow Tunisian tax rules.',
+      'Un magasin d’informatique : boutique en ligne, back-office et factures conformes aux règles fiscales tunisiennes.',
     ),
-    detail: t('', ''),
+    detail: t(
+      '74 automated tests, part of them on a real SQL Server. C# and ASP.NET Core.',
+      '74 tests automatisés, dont une partie sur un vrai SQL Server. C# et ASP.NET Core.',
+    ),
     context: t('Second-year project, IIT', 'Projet de 2e année, IIT'),
     team: t('School project', 'Projet d’études'),
     stack: [
@@ -604,12 +612,16 @@ export const PROJECTS: Project[] = [
   {
     slug: 'iit-clubs',
     name: 'IIT Clubs',
-    hue: 'neutral',
+    hue: 'olive',
+    figure: 'approval',
     pitch: t(
-      'Student clubs, events, memberships and chat, with every publication approved first. PHP and MySQL.',
-      'Les clubs étudiants, leurs événements, adhésions et discussions, avec une validation avant chaque publication. PHP et MySQL.',
+      'Student clubs, events, memberships and chat, with every publication approved first.',
+      'Les clubs étudiants, leurs événements, adhésions et discussions, avec une validation avant chaque publication.',
     ),
-    detail: t('', ''),
+    detail: t(
+      '19 cases checked on every push, from sign-in to moderation. PHP and MySQL.',
+      '19 cas vérifiés à chaque push, de la connexion à la modération. PHP et MySQL.',
+    ),
     context: t('Second-year supervised project, IIT', 'Projet tutoré de 2e année, IIT'),
     team: t('Individual project', 'Projet individuel'),
     stack: ['PHP 8', 'MySQL', 'PDO', 'Bootstrap 5', 'Docker', 'GitHub Actions'],
