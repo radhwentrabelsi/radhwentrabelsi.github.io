@@ -22,7 +22,7 @@ const en = {
     intro:
       "I build complete applications, from the database to the interface, and I back them with automated tests. I am in the final year of a bachelor's degree at the International Institute of Technology in Sfax, Tunisia, where I finished last year 1st of 156 students.",
     facts: [
-      ['Looking for', 'An engineering or master’s programme in France or Italy, autumn 2027'],
+      ['Looking for', 'An engineering degree programme, autumn 2027'],
       ['Before that', 'A final-year internship at Sopra HR Software, from February 2027'],
       ['Languages', 'Arabic, French C1, English B2'],
       ['Based in', 'Sfax, Tunisia'],
@@ -158,7 +158,7 @@ const fr: Ui = {
     intro:
       'Je construis des applications complètes, de la base de données à l’interface, et je les vérifie avec des tests automatisés. Je suis en dernière année de licence à l’Institut International de Technologie de Sfax, en Tunisie, où j’ai terminé l’an dernier 1er sur 156 étudiants.',
     facts: [
-      ['Je cherche', 'Un cycle ingénieur ou un master en France ou en Italie, rentrée 2027'],
+      ['Je cherche', 'Un cycle ingénieur, rentrée 2027'],
       ['Avant cela', 'Un stage de fin d’études chez Sopra HR Software, dès février 2027'],
       ['Langues', 'Arabe, français C1, anglais B2'],
       ['Ville', 'Sfax, Tunisie'],
