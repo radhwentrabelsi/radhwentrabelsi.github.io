@@ -17,16 +17,15 @@ const en = {
   lightMode: 'Light mode',
   cv: 'Download CV',
   hero: {
-    help: 'My name goes through the four rules of my Data Transformer. Switch one off to see the raw record.',
-    rules: {
-      rename: 'Rename a field',
-      concat: 'Join first and last name',
-      upper: 'Uppercase the last name',
-      date: 'Reformat the date',
-    },
+    role: 'Software engineering student, IIT Sfax',
     intro:
       "I build complete applications, from the database to the interface, and I back them with automated tests. I am in the final year of a bachelor's degree at the International Institute of Technology in Sfax, Tunisia, where I finished last year 1st of 156 students.",
-    goal: "I am applying to engineering and master's programmes in France and Italy for autumn 2027, to go further in software, artificial intelligence and data.",
+    facts: [
+      ['Looking for', 'An engineering or master’s programme in France or Italy, autumn 2027'],
+      ['Before that', 'A final-year internship from February 2027'],
+      ['Languages', 'Arabic, French C1, English B2'],
+      ['Based in', 'Sfax, Tunisia'],
+    ],
     portrait: 'Portrait of Radhwen Trabelsi',
   },
   projects: {
@@ -138,16 +137,15 @@ const fr: Ui = {
   lightMode: 'Mode clair',
   cv: 'Télécharger le CV',
   hero: {
-    help: 'Mon nom passe par les quatre règles de mon Data Transformer. Coupez-en une pour voir la donnée brute.',
-    rules: {
-      rename: 'Renommer un champ',
-      concat: 'Réunir prénom et nom',
-      upper: 'Mettre le nom en majuscules',
-      date: 'Reformater la date',
-    },
+    role: 'Étudiant en génie logiciel, IIT Sfax',
     intro:
       'Je construis des applications complètes, de la base de données à l’interface, et je les vérifie avec des tests automatisés. Je suis en dernière année de licence à l’Institut International de Technologie de Sfax, en Tunisie, où j’ai terminé l’an dernier 1er sur 156 étudiants.',
-    goal: 'Je candidate en cycle ingénieur et en master en France et en Italie pour la rentrée 2027, pour aller plus loin en logiciel, en intelligence artificielle et en data.',
+    facts: [
+      ['Je cherche', 'Un cycle ingénieur ou un master en France ou en Italie, rentrée 2027'],
+      ['Avant cela', 'Un stage de fin d’études à partir de février 2027'],
+      ['Langues', 'Arabe, français C1, anglais B2'],
+      ['Ville', 'Sfax, Tunisie'],
+    ],
     portrait: 'Portrait de Radhwen Trabelsi',
   },
   projects: {

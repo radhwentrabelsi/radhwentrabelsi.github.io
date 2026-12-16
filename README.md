@@ -2,7 +2,7 @@
 
 Mon site personnel, en anglais et en français : **[radhwent.github.io](https://radhwent.github.io)**
 
-Le titre de l'accueil passe par les quatre règles de mon projet [Data Transformer](https://github.com/RadhwenT/Data-Transformer) (renommer, réunir, mettre en majuscules, reformater une date). Chaque règle peut être coupée pour voir la donnée brute.
+Huit études de cas, les compétences reliées aux projets, la formation matière par matière, les certificats et le parcours.
 
 ## Technique
 
@@ -17,8 +17,8 @@ Le titre de l'accueil passe par les quatre règles de mon projet [Data Transform
 
 ```
 src/app/
-├── content/    le contenu : projets, parcours, textes des deux langues
-├── core/       la langue, le thème et les règles du titre
+├── content/    le contenu : projets, formation, certificats, parcours, textes
+├── core/       la langue, le thème et l'ouverture des images en grand
 ├── figures/    le schéma de chaque projet
 ├── layout/     l'en-tête et le pied de page
 └── pages/      l'accueil (une section par fichier), la page d'un projet, la page 404
