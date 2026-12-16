@@ -1,0 +1,135 @@
+:host {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+p {
+  margin: 0;
+}
+.caption {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.note {
+  margin-top: 0.9rem;
+  font-size: 0.94rem;
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem 1rem;
+  margin: 0;
+  align-items: center;
+}
+dt,
+dd {
+  margin: 0;
+}
+dd {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.track {
+  flex: 1;
+}
+.bar {
+  display: block;
+  height: 1.5rem;
+  min-width: 2px;
+  background: var(--on-hue);
+  opacity: 0.45;
+}
+.value {
+  width: 3rem;
+  font-variant-numeric: tabular-nums;
+}
+.best {
+  font-weight: 700;
+}
+dd.best .bar {
+  opacity: 1;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.centered {
+  text-align: center;
+}
+.box {
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+}
+.outline {
+  border: 2px solid var(--on-hue);
+}
+.solid {
+  background: var(--on-hue);
+  color: #e9f1ee;
+  font-weight: 650;
+}
+.paper {
+  background: #f2f5f4;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  font-size: 0.94rem;
+}
+.service .box {
+  border-radius: 6px 6px 0 0;
+  padding: 1.2rem 0.1rem;
+  font-weight: 650;
+}
+.db {
+  background: #24594a;
+  color: #fff;
+  border-radius: 0 0 1.4rem 1.4rem;
+  padding: 0.7rem 0.1rem 1.1rem;
+}
+
+.chain {
+  margin: 0 1rem;
+  border-left: 4px solid var(--on-hue);
+  display: grid;
+  gap: 1rem;
+  padding: 0.6rem 0 0.6rem 1rem;
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  font-size: 0.94rem;
+}
+.oracle {
+  grid-column: 1 / -1;
+  background: var(--on-hue);
+  color: #e9f1ee;
+  font-weight: 650;
+  text-align: center;
+  padding: 0.8rem;
+  border-radius: 6px 6px 1.5rem 1.5rem;
+}
+
+@media (max-width: 26rem) {
+  .services {
+    font-size: 0.8rem;
+    gap: 0.3rem;
+  }
+  .box {
+    padding-inline: 0.7rem;
+  }
+}

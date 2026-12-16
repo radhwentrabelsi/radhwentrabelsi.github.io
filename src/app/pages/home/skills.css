@@ -1,0 +1,113 @@
+.help {
+  margin: -0.8rem 0 1.6rem;
+  color: var(--mute);
+}
+.also {
+  max-width: 68ch;
+  margin: 1.8rem 0 0;
+  color: var(--mute);
+}
+.scroll {
+  position: relative;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  min-width: 58rem;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 0.65rem 0.4rem;
+  text-align: center;
+  font-weight: 400;
+  border-bottom: 1px solid var(--line);
+}
+thead th {
+  font-size: 0.94rem;
+  line-height: 1.2;
+  vertical-align: bottom;
+}
+thead a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+th[scope='row'] {
+  text-align: left;
+  font-weight: 600;
+  padding-left: 0;
+  white-space: nowrap;
+  position: sticky;
+  left: 0;
+  background: var(--bg);
+}
+tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.dot {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: var(--dot);
+}
+
+/* Sur ordinateur, le nom du projet est déjà en tête de colonne : il reste pour les lecteurs d'écran. */
+.project {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Sur téléphone, le tableau devient une liste : la compétence, puis ses projets. */
+@media (max-width: 56rem) {
+  table {
+    min-width: 0;
+  }
+  table,
+  tbody {
+    display: block;
+  }
+  thead,
+  .none {
+    display: none;
+  }
+  tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 1.1rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  tr:last-child {
+    border-bottom: 0;
+  }
+  th,
+  td {
+    border: 0;
+    padding: 0;
+  }
+  th[scope='row'] {
+    flex-basis: 100%;
+    position: static;
+  }
+  td {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .dot {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+  .project {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+}

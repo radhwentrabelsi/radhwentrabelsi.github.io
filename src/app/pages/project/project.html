@@ -1,0 +1,92 @@
+@if (project(); as p) {
+  <article class="wrap">
+    <header class="plate" [attr.data-hue]="p.hue" [style.view-transition-name]="'plate-' + p.slug">
+      <div class="title" [class.alone]="!p.figure">
+        <h1>{{ p.name }}</h1>
+        <p class="pitch">{{ p.pitch[lang()] }}</p>
+        <p class="links">
+          @if (p.demo) {
+            <a [href]="p.demo">{{ ui().projects.demo }}</a>
+          }
+          <a [href]="p.code">{{ ui().projects.code }}</a>
+        </p>
+      </div>
+      @if (p.figure; as figure) {
+        <app-figure [name]="figure" />
+      }
+    </header>
+
+    <div class="body">
+      <dl class="facts">
+        <div>
+          <dt>{{ ui().project.context }}</dt>
+          <dd>{{ p.context[lang()] }}</dd>
+        </div>
+        <div>
+          <dt>{{ ui().project.team }}</dt>
+          <dd>{{ p.team[lang()] }}</dd>
+        </div>
+        <div>
+          <dt>{{ ui().project.stack }}</dt>
+          <dd>{{ p.stack.join(', ') }}</dd>
+        </div>
+      </dl>
+
+      <div class="story">
+        <h2>{{ ui().project.problem }}</h2>
+        <p class="lead">{{ p.problem[lang()] }}</p>
+
+        <h2>{{ ui().project.how }}</h2>
+        <ol>
+          @for (step of p.how; track step.en) {
+            <li>{{ step[lang()] }}</li>
+          }
+        </ol>
+
+        <h2>{{ ui().project.choices }}</h2>
+        @for (choice of p.choices; track choice.title.en) {
+          <h3>{{ choice.title[lang()] }}</h3>
+          <p>{{ choice.text[lang()] }}</p>
+        }
+
+        <h2>{{ ui().project.result }}</h2>
+        <p>{{ p.result[lang()] }}</p>
+
+        <h2>{{ ui().project.limits }}</h2>
+        <p>{{ p.limits[lang()] }}</p>
+      </div>
+    </div>
+
+    @if (p.shots.length) {
+      <section class="shots">
+        <h2>{{ ui().project.shots }}</h2>
+        <p class="note">{{ ui().project.shotsNote }}</p>
+        <div class="grid" [class.single]="p.shots.length === 1">
+          @for (s of p.shots; track s.src) {
+            <figure>
+              <a [href]="s.src"
+                ><img
+                  [src]="s.src"
+                  [width]="s.width"
+                  [height]="s.height"
+                  [alt]="s.caption[lang()]"
+                  loading="lazy"
+              /></a>
+              <figcaption>{{ s.caption[lang()] }}</figcaption>
+            </figure>
+          }
+        </div>
+      </section>
+    }
+
+    <nav class="next" [attr.aria-label]="ui().project.next">
+      <a [routerLink]="language.home()" fragment="projects">{{ ui().project.all }}</a>
+      <a class="big" [routerLink]="language.projectUrl(next().slug)"
+        ><span>{{ ui().project.next }}</span
+        >{{ next().name }}</a
+      >
+    </nav>
+  </article>
+} @else {
+  <app-not-found />
+}

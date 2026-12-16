@@ -1,0 +1,29 @@
+footer {
+  background: #10231f;
+  color: #e9f1ee;
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  scroll-margin-top: 4rem;
+}
+.text {
+  max-width: 56ch;
+  margin: 0 0 2rem;
+  color: #b9cbc5;
+}
+.email {
+  margin: 0 0 2.2rem;
+  font-size: clamp(1.15rem, 5vw, 2.4rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.links {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2rem;
+}
+.links a {
+  padding-block: 0.6rem;
+}
+:host-context([data-theme='dark']) footer {
+  border-top: 1px solid var(--line);
+}

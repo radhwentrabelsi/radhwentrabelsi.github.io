@@ -1,0 +1,55 @@
+import { Component, inject } from '@angular/core';
+import { SKILLS } from '../../content/profile';
+import { PROJECTS } from '../../content/projects';
+import { Language } from '../../core/language';
+
+@Component({
+  selector: 'app-skills',
+  styleUrl: './skills.css',
+  template: `
+    <h2>{{ ui().skills.title }}</h2>
+    <p class="help">{{ ui().skills.help }}</p>
+
+    <div class="scroll" tabindex="0" role="region" [attr.aria-label]="ui().skills.title">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span class="sr">{{ ui().skills.skill }}</span>
+            </th>
+            @for (p of projects; track p.slug) {
+              <th scope="col">
+                <a [href]="p.code">{{ p.name }}</a>
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (skill of skills; track skill.name.en) {
+            <tr>
+              <th scope="row">{{ skill.name[lang()] }}</th>
+              @for (p of projects; track p.slug) {
+                @if (skill.projects.includes(p.slug)) {
+                  <td>
+                    <span class="dot" [attr.data-hue]="p.hue"></span
+                    ><span class="project">{{ p.name }}</span>
+                  </td>
+                } @else {
+                  <td class="none"></td>
+                }
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="also">{{ ui().skills.also }}</p>
+  `,
+})
+export class Skills {
+  private readonly language = inject(Language);
+  protected readonly lang = this.language.current;
+  protected readonly ui = this.language.ui;
+  protected readonly projects = PROJECTS;
+  protected readonly skills = SKILLS;
+}
