@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ACTIVITIES, AWARDS, LANGUAGES, MERIT, STEPS } from '../../content/profile';
+import { ACTIVITIES, AWARDS, LANGUAGES, STEPS } from '../../content/profile';
 import { Language } from '../../core/language';
 import { Viewer } from '../../core/viewer';
 
@@ -52,33 +52,37 @@ import { Viewer } from '../../core/viewer';
       }
     </div>
 
-    <div class="pair">
-      <div>
-        <h3 class="part">{{ ui().path.beyond }}</h3>
-        @for (a of activities; track a.title.en) {
+    <h3 class="part">{{ ui().path.awards }}</h3>
+    <div class="awards">
+      @for (a of awards; track a.picture.src) {
+        <div>
+          <button
+            type="button"
+            (click)="viewer.open(pictures, $index)"
+            [attr.aria-label]="ui().viewer.open + ', ' + a.picture.caption[lang()]"
+          >
+            <img
+              [src]="a.picture.src"
+              [width]="a.picture.width"
+              [height]="a.picture.height"
+              alt=""
+              loading="lazy"
+            />
+          </button>
+          <h4>{{ a.picture.caption[lang()] }}</h4>
+          <p>{{ a.text[lang()] }}</p>
+        </div>
+      }
+    </div>
+
+    <h3 class="part">{{ ui().path.beyond }}</h3>
+    <div class="activities">
+      @for (a of activities; track a.title.en) {
+        <div>
           <h4>{{ a.title[lang()] }}</h4>
           <p>{{ a.text[lang()] }}</p>
-        }
-      </div>
-      <div>
-        <h3 class="part">{{ ui().path.awards }}</h3>
-        @for (a of awards; track a.en) {
-          <p>{{ a[lang()] }}</p>
-        }
-        <button
-          type="button"
-          (click)="viewer.open([merit], 0)"
-          [attr.aria-label]="ui().viewer.open + ', ' + merit.caption[lang()]"
-        >
-          <img
-            [src]="merit.src"
-            [width]="merit.width"
-            [height]="merit.height"
-            alt=""
-            loading="lazy"
-          />
-        </button>
-      </div>
+        </div>
+      }
     </div>
   `,
 })
@@ -90,6 +94,6 @@ export class Path {
   protected readonly languages = LANGUAGES;
   protected readonly activities = ACTIVITIES;
   protected readonly awards = AWARDS;
-  protected readonly merit = MERIT;
+  protected readonly pictures = AWARDS.map((a) => a.picture);
   protected readonly viewer = inject(Viewer);
 }

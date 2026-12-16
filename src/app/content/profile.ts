@@ -174,9 +174,28 @@ export const ACTIVITIES: { title: Text; text: Text }[] = [
   },
 ];
 
-export const AWARDS: Text[] = [
-  { en: 'IIT Laureates trophy, 2025-2026', fr: 'Trophée Lauréats de l’IIT, 2025-2026' },
-  { en: 'Certificate of merit, 2024-2025', fr: 'Certificat de mérite, 2024-2025' },
+export const AWARDS: { picture: Picture; text: Text }[] = [
+  {
+    picture: {
+      src: 'certificates/laureates.webp',
+      width: 1600,
+      height: 900,
+      caption: {
+        en: 'IIT Laureates trophy, 2025-2026',
+        fr: 'Trophée Lauréats de l’IIT, 2025-2026',
+      },
+    },
+    text: { en: 'Second year, 1st of 156 students.', fr: 'Deuxième année, 1er sur 156 étudiants.' },
+  },
+  {
+    picture: {
+      src: 'certificates/merit.webp',
+      width: 1400,
+      height: 988,
+      caption: { en: 'Certificate of merit, 2024-2025', fr: 'Certificat de mérite, 2024-2025' },
+    },
+    text: { en: 'First year, 12th of 184 students.', fr: 'Première année, 12e sur 184 étudiants.' },
+  },
 ];
 
 /** Compétence et projets (slugs) qui la prouvent. */
@@ -272,10 +291,3 @@ export const TOOLKIT: { name: Text; items: Text }[] = [
     items: { en: 'Scrum, Kanban', fr: 'Scrum, Kanban' },
   },
 ];
-
-export const MERIT: Picture = {
-  src: 'certificates/merit.webp',
-  width: 1400,
-  height: 988,
-  caption: { en: 'Certificate of merit, 2024-2025', fr: 'Certificat de mérite, 2024-2025' },
-};
