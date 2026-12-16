@@ -17,6 +17,23 @@ export interface Step {
 
 export const STEPS: Step[] = [
   {
+    when: { en: 'From February 2027', fr: 'À partir de février 2027' },
+    title: {
+      en: 'Final-year intern, Sopra HR Software',
+      fr: 'Stagiaire de fin d’études, Sopra HR Software',
+    },
+    text: {
+      en: 'Design and development of a multi-agent AI system around HR Access, a human resources management solution. Team of two students, supervised by an engineer.',
+      fr: 'Conception et développement d’un système multi-agents IA autour de HR Access, une solution de gestion des ressources humaines. Équipe de deux étudiants, encadrée par un ingénieur.',
+    },
+    points: [
+      {
+        en: 'Specialised agents that look up the documentation before answering (retrieval-augmented generation, RAG).',
+        fr: 'Des agents spécialisés qui consultent la documentation avant de répondre (génération augmentée par la recherche, RAG).',
+      },
+    ],
+  },
+  {
     when: { en: 'August 2026', fr: 'Août 2026' },
     title: {
       en: 'Full-stack developer intern, VERMEG, Tunis',

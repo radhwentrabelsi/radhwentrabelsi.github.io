@@ -134,7 +134,14 @@ export const FIELDS: Field[] = [
   },
   {
     name: { en: 'Graduation project', fr: 'Projet de fin d’études' },
-    courses: [c(6, 30, 'Internship from February 2027', 'Stage à partir de février 2027')],
+    courses: [
+      c(
+        6,
+        30,
+        'Internship at Sopra HR Software, from February 2027',
+        'Stage chez Sopra HR Software, à partir de février 2027',
+      ),
+    ],
   },
 ];
 

@@ -91,14 +91,12 @@ import { FigureName } from '../content/types';
           <div class="box paper lines">
             @for (line of t().invoice; track line[0]) {
               <div class="row">
-                <span>{{ line[0] }}</span
-                ><span class="amount">{{ line[1] }}</span>
+                <span>{{ line[0] }}</span><span class="amount">{{ line[1] }}</span>
               </div>
             }
           </div>
           <div class="box solid row">
-            <span>{{ t().total[0] }}</span
-            ><span class="amount">{{ t().total[1] }}</span>
+            <span>{{ t().total[0] }}</span><span class="amount">{{ t().total[1] }}</span>
           </div>
         </div>
       }
@@ -106,13 +104,11 @@ import { FigureName } from '../content/types';
         <div class="stack">
           @for (step of t().approval; track step[0]) {
             <div class="box paper row">
-              <b>{{ step[0] }}</b
-              ><span>{{ step[1] }}</span>
+              <b>{{ step[0] }}</b><span>{{ step[1] }}</span>
             </div>
           }
           <div class="box solid row">
-            <b>{{ t().published[0] }}</b
-            ><span>{{ t().published[1] }}</span>
+            <b>{{ t().published[0] }}</b><span>{{ t().published[1] }}</span>
           </div>
         </div>
       }
