@@ -133,3 +133,6 @@ img {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.awards + .activities {
+  margin-top: 2.5rem;
+}

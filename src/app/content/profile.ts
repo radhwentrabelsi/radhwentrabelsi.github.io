@@ -150,6 +150,40 @@ export const LANGUAGES: { name: Text; levels: string[]; proof?: Text }[] = [
   { name: { en: 'Spanish', fr: 'Espagnol' }, levels: ['A2', 'A2', 'A2', 'A2', 'A2'] },
 ];
 
+/** Participations avec attestation. */
+export const EVENTS: { picture: Picture; text: Text }[] = [
+  {
+    picture: {
+      src: 'certificates/theatre.webp',
+      width: 1500,
+      height: 1056,
+      caption: {
+        en: 'Best theatre staging competition, 2025',
+        fr: 'Compétition des meilleures mises en scène de théâtre, 2025',
+      },
+    },
+    text: {
+      en: 'Second edition, on 24 April 2025. Run by the French language unit of my university group.',
+      fr: 'Deuxième édition, le 24 avril 2025, organisée par l’unité de langue française de mon groupe universitaire.',
+    },
+  },
+  {
+    picture: {
+      src: 'certificates/labyrinth.webp',
+      width: 1500,
+      height: 1056,
+      caption: {
+        en: 'Labyrinth of Numbers, mathematics day, 2025',
+        fr: 'Labyrinthe des nombres, journée de mathématiques, 2025',
+      },
+    },
+    text: {
+      en: 'Second edition, on 17 April 2025. Run by the mathematics unit of my institute.',
+      fr: 'Deuxième édition, le 17 avril 2025, organisée par l’unité de mathématiques de mon institut.',
+    },
+  },
+];
+
 export const ACTIVITIES: { title: Text; text: Text }[] = [
   {
     title: { en: 'Private tutoring', fr: 'Cours particuliers' },
@@ -166,9 +200,9 @@ export const ACTIVITIES: { title: Text; text: Text }[] = [
     },
   },
   {
-    title: { en: 'Theatre and short film', fr: 'Théâtre et court métrage' },
+    title: { en: 'Short film', fr: 'Court métrage' },
     text: {
-      en: 'Competitions run by the languages department of my institute.',
+      en: 'Competition run by the languages department of my institute.',
       fr: 'Concours du département des langues de mon institut.',
     },
   },

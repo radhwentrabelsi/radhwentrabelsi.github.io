@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ACTIVITIES, AWARDS, LANGUAGES, STEPS } from '../../content/profile';
+import { ACTIVITIES, AWARDS, EVENTS, LANGUAGES, STEPS } from '../../content/profile';
 import { Language } from '../../core/language';
 import { Viewer } from '../../core/viewer';
 
@@ -76,6 +76,27 @@ import { Viewer } from '../../core/viewer';
     </div>
 
     <h3 class="part">{{ ui().path.beyond }}</h3>
+    <div class="awards">
+      @for (a of events; track a.picture.src) {
+        <div>
+          <button
+            type="button"
+            (click)="viewer.open(eventPictures, $index)"
+            [attr.aria-label]="ui().viewer.open + ', ' + a.picture.caption[lang()]"
+          >
+            <img
+              [src]="a.picture.src"
+              [width]="a.picture.width"
+              [height]="a.picture.height"
+              alt=""
+              loading="lazy"
+            />
+          </button>
+          <h4>{{ a.picture.caption[lang()] }}</h4>
+          <p>{{ a.text[lang()] }}</p>
+        </div>
+      }
+    </div>
     <div class="activities">
       @for (a of activities; track a.title.en) {
         <div>
@@ -94,6 +115,8 @@ export class Path {
   protected readonly languages = LANGUAGES;
   protected readonly activities = ACTIVITIES;
   protected readonly awards = AWARDS;
+  protected readonly events = EVENTS;
+  protected readonly eventPictures = EVENTS.map((e) => e.picture);
   protected readonly pictures = AWARDS.map((a) => a.picture);
   protected readonly viewer = inject(Viewer);
 }
