@@ -171,6 +171,18 @@ export const LANGUAGES: { name: Text; levels: string[]; proof?: Text }[] = [
 export const EVENTS: { picture: Picture; text: Text }[] = [
   {
     picture: {
+      src: 'certificates/star-cinema.webp',
+      width: 1600,
+      height: 900,
+      caption: { en: 'Star de Cinéma trophy, 2025', fr: 'Trophée Star de Cinéma, 2025' },
+    },
+    text: {
+      en: 'Best short films competition, run by the French language unit of my institute.',
+      fr: 'Compétition des meilleurs courts-métrages, organisée par l’unité de français de mon institut.',
+    },
+  },
+  {
+    picture: {
       src: 'certificates/theatre.webp',
       width: 1500,
       height: 1056,
@@ -209,23 +221,39 @@ export const ACTIVITIES: { title: Text; text: Text }[] = [
       fr: 'J’enseigne les mathématiques et l’informatique à des élèves du secondaire.',
     },
   },
-  {
-    title: { en: 'STUDENT-INNOV-2 hackathon', fr: 'Hackathon STUDENT-INNOV-2' },
-    text: {
-      en: 'Student innovation hackathon of the ICICE 2026 conference, Hammamet, 21 and 22 December 2026.',
-      fr: 'Hackathon d’innovation étudiante de la conférence ICICE 2026, Hammamet, 21 et 22 décembre 2026.',
-    },
-  },
-  {
-    title: { en: 'Short film', fr: 'Court métrage' },
-    text: {
-      en: 'Competition run by the languages department of my institute.',
-      fr: 'Concours du département des langues de mon institut.',
-    },
-  },
 ];
 
 export const AWARDS: { picture: Picture; text: Text }[] = [
+  {
+    picture: {
+      src: 'certificates/hackathon-trophy.webp',
+      width: 1600,
+      height: 900,
+      caption: {
+        en: 'Second prize, STUDENT-INNOV-2 hackathon, ICICE 2026',
+        fr: 'Deuxième prix, hackathon STUDENT-INNOV-2, ICICE 2026',
+      },
+    },
+    text: {
+      en: 'MedTwin AI, an intelligent digital twin for health monitoring and prevention. Team of two, Hammamet, December 2026.',
+      fr: 'MedTwin AI, un jumeau numérique intelligent pour le suivi et la prévention en santé. En binôme, Hammamet, décembre 2026.',
+    },
+  },
+  {
+    picture: {
+      src: 'certificates/hackathon-distinction.webp',
+      width: 1500,
+      height: 1091,
+      caption: {
+        en: 'Certificate of distinction, ICICE 2026',
+        fr: 'Certificat de distinction, ICICE 2026',
+      },
+    },
+    text: {
+      en: 'Awarded by the scientific jury for the excellence, innovation and scientific quality of the project.',
+      fr: 'Décerné par le jury scientifique pour l’excellence, l’innovation et la qualité scientifique du projet.',
+    },
+  },
   {
     picture: {
       src: 'certificates/laureates.webp',

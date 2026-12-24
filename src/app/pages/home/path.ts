@@ -85,7 +85,7 @@ import { Viewer } from '../../core/viewer';
     </div>
 
     <h3 class="sub">{{ ui().path.beyond }}</h3>
-    <div class="gallery">
+    <div class="gallery trio">
       @for (a of events; track a.picture.src) {
         <div>
           <button

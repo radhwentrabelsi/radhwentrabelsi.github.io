@@ -81,6 +81,12 @@ tbody th {
   font-weight: 700;
 }
 
+@media (min-width: 64.01rem) {
+  .trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 64rem) {
   .activities,
   ol > li {
