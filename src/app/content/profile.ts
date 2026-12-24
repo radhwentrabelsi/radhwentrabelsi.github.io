@@ -162,7 +162,10 @@ export const LANGUAGES: { name: Text; levels: string[]; proof?: Text }[] = [
   {
     name: { en: 'English', fr: 'Anglais' },
     levels: ['B2', 'B2', 'B2', 'B2', 'B2'],
-    proof: { en: 'B2 certificate from my institute', fr: 'attestation B2 de mon institut' },
+    proof: {
+      en: 'B2 at the IELTS Academic, 6.0/9, December 2026',
+      fr: 'B2 à l’IELTS Academic, 6.0/9, décembre 2026',
+    },
   },
   { name: { en: 'Spanish', fr: 'Espagnol' }, levels: ['A2', 'A2', 'A2', 'A2', 'A2'] },
 ];

@@ -31,6 +31,15 @@ export const CERTIFICATES: Certificate[] = [
     image: image('tcf', 1364, 1191),
   },
   {
+    // Copie dont la date de naissance, les numéros et la photo sont masqués.
+    name: { en: 'IELTS Academic, English level B2', fr: 'IELTS Academic, anglais niveau B2' },
+    issuer: 'British Council, IDP, Cambridge English',
+    date: { en: 'December 2026', fr: 'décembre 2026' },
+    kind: 'exam',
+    level: { name: 'B2', score: '6.0/9' },
+    image: image('ielts', 1240, 1118),
+  },
+  {
     name: same('Scrum Fundamentals Certified (SFC)'),
     issuer: 'SCRUMstudy',
     date: october,
