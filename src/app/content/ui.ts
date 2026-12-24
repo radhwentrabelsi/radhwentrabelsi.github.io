@@ -130,6 +130,12 @@ const en = {
       ['Administrator', 'approves or refuses'],
     ],
     published: ['Published', 'students sign up'],
+    twinTitle: 'Resting heart rate of one patient, 14 days',
+    twinLegend: [
+      'Fixed threshold, 100 bpm: no alert',
+      'His own normal, 58 to 66 bpm',
+      'Today, 78 bpm: the twin warns the doctor',
+    ],
   },
 };
 
@@ -266,6 +272,12 @@ const fr: Ui = {
       ['Administrateur', 'accepte ou refuse'],
     ],
     published: ['Publié', 'les étudiants s’inscrivent'],
+    twinTitle: 'Pouls au repos d’un patient, sur 14 jours',
+    twinLegend: [
+      'Seuil fixe, 100 bpm : aucune alerte',
+      'Sa propre normale, 58 à 66 bpm',
+      'Aujourd’hui, 78 bpm : le jumeau prévient le médecin',
+    ],
   },
 };
 

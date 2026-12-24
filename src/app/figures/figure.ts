@@ -112,6 +112,20 @@ import { FigureName } from '../content/types';
           </div>
         </div>
       }
+      @case ('twin') {
+        <p class="caption">{{ t().twinTitle }}</p>
+        <svg class="twin" viewBox="0 0 300 140" aria-hidden="true">
+          <rect x="0" [attr.y]="y(66)" width="300" [attr.height]="y(58) - y(66)" class="band" />
+          <line x1="0" x2="300" [attr.y1]="y(100)" [attr.y2]="y(100)" class="limit" />
+          <polyline [attr.points]="pulsePoints" class="pulse" />
+          <circle [attr.cx]="x(13)" [attr.cy]="y(78)" r="6" class="today" />
+        </svg>
+        <ul class="legend">
+          @for (l of t().twinLegend; track l; let i = $index) {
+            <li><span class="key" [class]="'key k' + i"></span>{{ l }}</li>
+          }
+        </ul>
+      }
     }
   `,
 })
@@ -123,6 +137,15 @@ export class Figure {
 
   protected readonly databases = ['MySQL', 'Postgres', 'MongoDB', 'MySQL'];
   protected readonly deadlines = [180, 90, 30, 7];
+  /** Pouls de Salah, le patient fictif de la démonstration de MedTwin. */
+  protected readonly pulse = [61, 63, 62, 61, 64, 62, 63, 62, 65, 67, 70, 72, 75, 78];
+  protected x(i: number) {
+    return 10 + i * 21;
+  }
+  protected y(v: number) {
+    return 130 - (v - 50) * 2.1;
+  }
+  protected readonly pulsePoints = this.pulse.map((v, i) => `${this.x(i)},${this.y(v)}`).join(' ');
 
   protected readonly models = computed(() => [
     { label: this.t().naive, f1: 0 },

@@ -2,10 +2,11 @@ import { Text } from '../core/language';
 import { Picture } from '../core/viewer';
 
 /** Couleur d'un projet : elle le suit du bandeau d'accueil au tableau des compétences. */
-export type Hue = 'amber' | 'mint' | 'blue' | 'rose' | 'lilac' | 'sky' | 'peach' | 'olive';
+export type Hue =
+  'amber' | 'mint' | 'blue' | 'rose' | 'lilac' | 'sky' | 'peach' | 'olive' | 'orchid';
 
 export type FigureName =
-  'f1' | 'services' | 'rules' | 'roles' | 'deadlines' | 'levels' | 'invoice' | 'approval';
+  'f1' | 'services' | 'rules' | 'roles' | 'deadlines' | 'levels' | 'invoice' | 'approval' | 'twin';
 
 export interface Project {
   slug: string;

@@ -13,6 +13,106 @@ const shot = (name: string, width: number, height: number, en: string, fr: strin
 /** L'ordre de cette liste est celui de la page d'accueil. */
 export const PROJECTS: Project[] = [
   {
+    slug: 'medtwin',
+    name: 'MedTwin AI',
+    hue: 'orchid',
+    figure: 'twin',
+    pitch: t(
+      'A digital twin that compares each patient with himself, not with thresholds set for everyone, and warns the doctor when several measurements drift.',
+      'Un jumeau numérique qui compare chaque patient à lui-même, et non à des seuils valables pour tout le monde, puis prévient le médecin quand plusieurs mesures dérivent.',
+    ),
+    detail: t(
+      'Second prize at the STUDENT-INNOV-2 hackathon, built in 24 hours as a team of two. FastAPI, scikit-learn, React with a 3D twin, and an Android app.',
+      'Deuxième prix au hackathon STUDENT-INNOV-2, réalisé en 24 heures, en binôme. FastAPI, scikit-learn, React avec un jumeau 3D, et une application Android.',
+    ),
+    context: t(
+      'STUDENT-INNOV-2 hackathon, ICICE 2026, Hammamet, December 2026. Second prize',
+      'Hackathon STUDENT-INNOV-2, ICICE 2026, Hammamet, décembre 2026. Deuxième prix',
+    ),
+    team: t('Two students', 'Deux étudiants'),
+    stack: ['Python', 'FastAPI', 'scikit-learn', 'React', 'Three.js', 'Android', 'Docker'],
+    code: `${GITHUB}/medtwin-ai`,
+    problem: t(
+      'Follow-up often relies on occasional visits and scattered data. A fixed threshold compares a patient with everyone: a resting pulse rising from 62 to 78 in four days stays far below 100, so nothing is flagged, even though it is far above this patient’s usual 58 to 66.',
+      'Le suivi médical repose souvent sur des consultations ponctuelles et des données dispersées. Un seuil fixe compare le patient à tout le monde : un pouls au repos qui passe de 62 à 78 en quatre jours reste loin de 100, donc rien n’est signalé, alors qu’il dépasse largement la normale de ce patient, entre 58 et 66.',
+    ),
+    how: [
+      t(
+        'The twin learns each patient’s normal from his first seven days: the median and spread of five measurements.',
+        'Le jumeau apprend la normale de chaque patient sur ses sept premiers jours : la médiane et la dispersion de cinq mesures.',
+      ),
+      t(
+        'Rules spot a serious drift, then an Isolation Forest model confirms that the combination is unusual. The doctor sees why, and validates or rejects the alert with a message.',
+        'Des règles repèrent un écart sérieux, puis un modèle Isolation Forest confirme que la combinaison est inhabituelle. Le médecin voit pourquoi, puis valide ou rejette l’alerte avec un message.',
+      ),
+      t(
+        'On his phone, the patient enters his measurements, answers the twin’s question and gets prevention advice. A training space generates fictional patients for medical students.',
+        'Sur son téléphone, le patient saisit ses mesures, répond à la question du jumeau et reçoit des conseils de prévention. Un espace de formation génère des patients fictifs pour les étudiants en médecine.',
+      ),
+    ],
+    choices: [
+      {
+        title: t('Compare the patient with himself', 'Comparer le patient à lui-même'),
+        text: t(
+          'Fixed thresholds stay as a safety net: a dangerous value raises an urgent alert at once, without waiting for the model.',
+          'Les seuils fixes restent un filet de sécurité : une valeur dangereuse déclenche aussitôt une alerte urgente, sans attendre le modèle.',
+        ),
+      },
+      {
+        title: t('The AI flags, the doctor decides', 'L’IA signale, le médecin décide'),
+        text: t(
+          'No diagnosis is shown. A reassuring answer from the patient never removes an alert: it adds context for the doctor.',
+          'Aucun diagnostic n’est affiché. Une réponse rassurante du patient ne supprime jamais une alerte : elle ajoute du contexte pour le médecin.',
+        ),
+      },
+      {
+        title: t('Privacy built in', 'La confidentialité dès la conception'),
+        text: t(
+          'Sign-up by invitation only, consent that can be withdrawn, and a log of every access the patient can read, following Tunisian law on personal data.',
+          'Inscription sur invitation seulement, accord retirable à tout moment et journal de chaque accès, lisible par le patient, en suivant la loi tunisienne sur les données personnelles.',
+        ),
+      },
+    ],
+    result: t(
+      'On 500 stable and 500 drifting simulated patients, MedTwin caught 97.6% of drifts with a median delay of 2 days, against 59.8% in 10 days with fixed thresholds. 6.2% of stable patients got a false alert over 21 days. 33 automated tests run on every push.',
+      'Sur 500 patients stables et 500 patients en dérive simulés, MedTwin repère 97,6 % des dérives avec un délai médian de 2 jours, contre 59,8 % en 10 jours avec des seuils fixes. 6,2 % des patients stables reçoivent une fausse alerte en 21 jours. 33 tests automatisés tournent à chaque push.',
+    ),
+    limits: t(
+      'All the data comes from our own simulator, and the thresholds still need to be checked by doctors. Two-factor sign-in, HTTPS and database encryption are planned but not built. It is a prototype, not a medical device.',
+      'Toutes les données viennent de notre propre simulateur, et les seuils doivent encore être relus par des médecins. La double authentification, le HTTPS et le chiffrement de la base sont prévus mais pas faits. C’est un prototype, pas un dispositif médical.',
+    ),
+    shots: [
+      shot(
+        'medtwin-1',
+        1440,
+        900,
+        'The doctor sees the patient against his own normal, his answer and the points to check',
+        'Le médecin voit le patient face à sa propre normale, sa réponse et les points à vérifier',
+      ),
+      shot(
+        'medtwin-2',
+        1440,
+        900,
+        'The 3D twin in full screen: the slider replays the past days',
+        'Le jumeau 3D en plein écran : le curseur rejoue les jours passés',
+      ),
+      shot(
+        'medtwin-3',
+        780,
+        1688,
+        'The patient’s phone: his state in one sentence, his answer and the follow-up of the alert',
+        'Le téléphone du patient : son état en une phrase, sa réponse et le suivi de l’alerte',
+      ),
+      shot(
+        'medtwin-4',
+        1440,
+        900,
+        'Training space: a generated fictional patient, the days go by',
+        'Espace formation : un patient fictif généré, les jours défilent',
+      ),
+    ],
+  },
+  {
     slug: 'zero-fuite',
     name: 'Zéro Fuite',
     hue: 'amber',

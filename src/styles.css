@@ -62,6 +62,10 @@
   --hue: #c5cf7a;
   --dot: #8e9a35;
 }
+[data-hue='orchid'] {
+  --hue: #dba3d6;
+  --dot: #b05daa;
+}
 
 * {
   box-sizing: border-box;

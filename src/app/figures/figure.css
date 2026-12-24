@@ -203,3 +203,61 @@ dd.best .bar {
 b {
   font-weight: 700;
 }
+
+.twin {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.twin .band {
+  fill: #f2f5f4;
+  opacity: 0.85;
+}
+.twin .limit {
+  stroke: var(--on-hue);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.twin .pulse {
+  fill: none;
+  stroke: var(--on-hue);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.twin .today {
+  fill: var(--on-hue);
+  stroke: #f2f5f4;
+  stroke-width: 3;
+}
+.legend {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.94rem;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.key {
+  flex: none;
+  width: 1.6rem;
+  height: 0.9rem;
+}
+.k0 {
+  border-top: 2px dashed var(--on-hue);
+  height: 0;
+}
+.k1 {
+  background: #f2f5f4;
+}
+.k2 {
+  width: 0.9rem;
+  margin-inline: 0.35rem;
+  border-radius: 50%;
+  background: var(--on-hue);
+}
