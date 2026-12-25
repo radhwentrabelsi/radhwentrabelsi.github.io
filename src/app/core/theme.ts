@@ -1,4 +1,5 @@
 import { DOCUMENT, Injectable, afterNextRender, inject, signal } from '@angular/core';
+import { save } from './storage';
 
 /** Mode clair ou sombre : celui du système au départ, puis le choix du visiteur. */
 @Injectable({ providedIn: 'root' })
@@ -12,13 +13,9 @@ export class Theme {
   }
 
   toggle(): void {
-    this.dark.update((d) => !d);
-    const theme = this.dark() ? 'dark' : 'light';
+    const theme = this.dark() ? 'light' : 'dark';
     this.root.dataset['theme'] = theme;
-    try {
-      localStorage.setItem('theme', theme);
-    } catch {
-      // Stockage indisponible (navigation privée) : le choix vaut pour cette visite.
-    }
+    this.dark.set(theme === 'dark');
+    save('theme', theme);
   }
 }

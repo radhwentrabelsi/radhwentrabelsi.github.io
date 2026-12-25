@@ -20,10 +20,9 @@ import { Language } from '../core/language';
     }
     h1 {
       margin: 0 0 1rem;
-      font-size: clamp(2rem, 5vw, 3.75rem);
-      line-height: 1.05;
-      font-weight: 750;
-      font-stretch: 115%;
+      font: 800 clamp(1.9rem, 4.6vw, 3.4rem) / 1.08 var(--mono);
+      font-stretch: 112.5%;
+      letter-spacing: -0.06em;
     }
   `,
 })

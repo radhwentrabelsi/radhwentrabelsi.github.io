@@ -1,14 +1,26 @@
-import { translateUrl } from './language';
+import { LANGS } from '../content/text';
+import { readUrl, translateUrl } from './language';
 
-describe('translateUrl', () => {
+describe('adresses', () => {
   it.each([
-    ['/', '/fr'],
-    ['/projects/medibook', '/fr/projets/medibook'],
-    ['/404', '/fr'],
-  ])('%s devient %s en français', (en, fr) => expect(translateUrl(en)).toBe(fr));
+    ['/', '/fr', '/it', '/de', '/es'],
+    [
+      '/projects/medibook',
+      '/fr/projets/medibook',
+      '/it/progetti/medibook',
+      '/de/projekte/medibook',
+      '/es/proyectos/medibook',
+    ],
+  ])('%s existe dans les cinq langues', (...urls) => {
+    for (const from of urls)
+      expect(
+        LANGS.map((lang) => translateUrl(from, lang)),
+        from,
+      ).toEqual(urls);
+  });
 
-  it.each([
-    ['/fr', '/'],
-    ['/fr/projets/medibook', '/projects/medibook'],
-  ])('%s devient %s en anglais', (fr, en) => expect(translateUrl(fr)).toBe(en));
+  it('retrouve la langue et le projet', () => {
+    expect(readUrl('/de/projekte/medtwin')).toEqual({ lang: 'de', slug: 'medtwin' });
+    expect(readUrl('/404')).toEqual({ lang: 'en' });
+  });
 });

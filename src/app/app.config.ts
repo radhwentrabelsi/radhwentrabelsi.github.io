@@ -16,7 +16,7 @@ export const appConfig: ApplicationConfig = {
       // Le paramètre :slug de l'adresse arrive dans l'entrée slug du composant.
       withComponentInputBinding(),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
-      // Fondu entre les pages : le bandeau coloré d'un projet devient l'en-tête de sa page.
+      // Fondu entre les pages : la planète d'un projet glisse jusqu'à sa page.
       withViewTransitions({ skipInitialTransition: true }),
     ),
     provideClientHydration(),

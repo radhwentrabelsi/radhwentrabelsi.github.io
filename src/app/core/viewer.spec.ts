@@ -1,10 +1,11 @@
+import { same } from '../content/text';
 import { Picture, Viewer } from './viewer';
 
 const pictures = ['a', 'b', 'c'].map((src): Picture => ({
   src,
   width: 1,
   height: 1,
-  caption: { en: src, fr: src },
+  caption: same(src),
 }));
 
 describe('Viewer', () => {

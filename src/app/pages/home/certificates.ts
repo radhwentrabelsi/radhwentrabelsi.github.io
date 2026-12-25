@@ -1,43 +1,43 @@
 import { Component, inject } from '@angular/core';
-import { CERTIFICATES, Certificate } from '../../content/certificates';
+import { CERTIFICATES } from '../../content/certificates';
 import { Language } from '../../core/language';
 import { Picture, Viewer } from '../../core/viewer';
 
+/** Tous les certificats sur un écran ; chacun s'ouvre en grand, et on passe de l'un à l'autre. */
 @Component({
   selector: 'app-certificates',
   styleUrl: './certificates.css',
   template: `
     <h2>{{ ui().certificates.title }}</h2>
     <p class="help">{{ ui().certificates.help }}</p>
-    <ul class="gallery">
-      @for (c of certificates; track c.name.en) {
-        <li>
-          <button
-            type="button"
-            class="sheet"
-            [class.level]="c.level"
-            (click)="viewer.open(pictures, $index)"
-            [attr.aria-label]="ui().viewer.open + ', ' + c.name[lang()]"
-          >
-            @if (c.level; as level) {
-              <b>{{ level.name }}</b>
-              <span>{{ level.score }}</span>
-            } @else {
-              <img
-                [src]="c.image.src"
-                [width]="c.image.width"
-                [height]="c.image.height"
-                alt=""
-                loading="lazy"
-              />
-            }
-          </button>
-          <h4>{{ c.name[lang()] }}</h4>
-          <p>{{ c.issuer }}, {{ c.date[lang()] }}</p>
-          <p class="proof">{{ proof(c) }}</p>
-        </li>
-      }
-    </ul>
+    @for (group of groups; track group.name.en) {
+      <div class="group">
+        <h3 class="sub">{{ group.name[lang()] }}</h3>
+        <ul>
+          @for (item of group.items; track item.image.src) {
+            <li>
+              <button type="button" (click)="viewer.open(pictures, group.first + $index)">
+                <span class="frame">
+                  <img
+                    [src]="item.image.src"
+                    [width]="item.image.width"
+                    [height]="item.image.height"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  @if (item.badge; as badge) {
+                    <span class="badge">{{ badge[lang()] }}</span>
+                  }
+                </span>
+                <b>{{ item.name[lang()] }}</b>
+                <span class="detail">{{ item.detail[lang()] }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
   `,
 })
 export class Certificates {
@@ -45,16 +45,13 @@ export class Certificates {
   protected readonly viewer = inject(Viewer);
   protected readonly lang = this.language.current;
   protected readonly ui = this.language.ui;
-  protected readonly certificates = CERTIFICATES;
-  protected readonly pictures: Picture[] = CERTIFICATES.map((c) => ({
-    ...c.image,
-    caption: c.name,
-  }));
 
-  protected proof(certificate: Certificate): string {
-    const t = this.ui().certificates;
-    return certificate.id
-      ? `${t[certificate.kind]}, ${t.number} ${certificate.id}`
-      : t[certificate.kind];
-  }
+  /** Une seule série pour la visionneuse : elle passe d'un groupe à l'autre. */
+  protected readonly pictures = CERTIFICATES.flatMap((group) => group.items).map(
+    ({ image, name, detail }): Picture => ({ ...image, caption: name, detail }),
+  );
+  protected readonly groups = CERTIFICATES.map((group, i) => ({
+    ...group,
+    first: CERTIFICATES.slice(0, i).reduce((sum, { items }) => sum + items.length, 0),
+  }));
 }

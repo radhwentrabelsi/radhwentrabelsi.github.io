@@ -1,263 +1,175 @@
-:host {
-  container-type: inline-size;
+/* Chaque schéma est dessiné sur 400 unités : il grandit et rétrécit avec sa planète. */
+app-figure {
+  position: relative;
   display: block;
-  font-size: 1rem;
-  line-height: 1.3;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--hue);
+  --pale: color-mix(in srgb, var(--hue) 58%, white);
 }
-p {
-  margin: 0;
+app-figure svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--night);
+  font: 400 14px/1 var(--mono);
+  font-stretch: 88%;
+  letter-spacing: -0.02em;
 }
-.caption {
-  font-weight: 600;
-  margin-bottom: 1rem;
+app-figure .crater {
+  fill: color-mix(in srgb, var(--hue) 80%, var(--shade));
 }
-.note {
-  margin-top: 0.9rem;
-  font-size: 0.94rem;
+app-figure .shade {
+  fill: var(--shade);
+}
+app-figure :is(.mid, .mid text) {
+  text-anchor: middle;
+}
+app-figure :is(.end, .end text) {
+  text-anchor: end;
+}
+app-figure .strong {
+  font-weight: 750;
+}
+app-figure .small {
+  font-size: 12px;
 }
 
-.bars {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.6rem 1rem;
-  margin: 0;
-  align-items: center;
+app-figure .paper {
+  fill: var(--cream);
 }
-dt,
-dd {
-  margin: 0;
+app-figure .wire,
+app-figure .check {
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 2.5;
 }
-dd {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
+app-figure .check {
+  stroke: var(--cream);
+  stroke-width: 4;
 }
-.track {
-  flex: 1;
+app-figure .outlined {
+  stroke: var(--night);
+  stroke-width: 2.5;
 }
-.bar {
-  display: block;
-  height: 1.5rem;
-  min-width: 2px;
-  background: var(--on-hue);
-  opacity: 0.45;
+
+/* Une case claire, qui s'allume quand c'est son tour. */
+app-figure .box {
+  fill: var(--pale);
+  transition: fill 0.25s;
 }
-.value {
-  width: 3rem;
-  font-variant-numeric: tabular-nums;
+app-figure .lit .box {
+  fill: var(--night);
 }
-.best {
-  font-weight: 700;
+app-figure .lit text {
+  fill: var(--cream);
 }
-dd.best .bar {
+/* Le jeton qui voyage d'une case à l'autre. */
+app-figure .token {
+  fill: var(--cream);
+  stroke: var(--night);
+  stroke-width: 4;
+  transition: transform 0.55s cubic-bezier(0.5, 0, 0.2, 1);
+}
+/* Un texte surligné, sans avoir à mesurer sa largeur. */
+app-figure .marked {
+  paint-order: stroke;
+  stroke: var(--cream);
+  stroke-width: 9px;
+  stroke-linejoin: round;
+}
+app-figure .fades {
+  opacity: 0.25;
+  transition: opacity 0.35s;
+}
+app-figure .fades.shown {
   opacity: 1;
 }
 
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-.centered {
-  text-align: center;
-}
-.box {
-  border-radius: 6px;
-  padding: 0.8rem 1rem;
-}
-.outline {
-  border: 2px solid var(--on-hue);
-}
-.solid {
-  background: var(--on-hue);
-  color: #e9f1ee;
-  font-weight: 650;
-}
-.paper {
-  background: #f2f5f4;
-}
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.2rem 1rem;
-}
-
-.services {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.6rem;
-  font-size: 0.94rem;
-}
-.service .box {
-  border-radius: 6px 6px 0 0;
-  padding: 1.2rem 0.1rem;
-  font-weight: 650;
-}
-.db {
-  background: #24594a;
-  color: #fff;
-  border-radius: 0 0 1.4rem 1.4rem;
-  padding: 0.7rem 0.1rem 1.1rem;
-}
-
-.chain {
-  margin: 0 1rem;
-  border-left: 4px solid var(--on-hue);
-  display: grid;
-  gap: 1rem;
-  padding: 0.6rem 0 0.6rem 1rem;
-}
-
-.roles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.4rem;
-  font-size: 0.94rem;
-}
-.oracle {
-  grid-column: 1 / -1;
-  background: var(--on-hue);
-  color: #e9f1ee;
-  font-weight: 650;
-  text-align: center;
-  padding: 0.8rem;
-  border-radius: 6px 6px 1.5rem 1.5rem;
-}
-
-.levels {
-  display: flex;
-  gap: 0.4rem;
-  font-size: 0.94rem;
-}
-.levels .box {
-  flex: auto;
-}
-.levels .box {
-  padding-inline: 0.2rem;
-}
-.lines {
-  display: grid;
-  gap: 0.6rem;
-}
-.amount {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Schéma étroit (téléphone ou petite carte) : le libellé passe au-dessus, la barre garde toute la largeur. */
-@container (max-width: 27rem) {
-  .bars {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.15rem;
-  }
-  .bars dd {
-    margin-bottom: 0.45rem;
-  }
-  .bar {
-    height: 1.1rem;
-  }
-  .value {
-    text-align: right;
-  }
-  .chain {
-    margin-inline: 0.5rem 0;
-    gap: 0.8rem;
-  }
-  .chain .row,
-  .stack > .row:not(:has(.amount)) {
-    flex-direction: column;
-  }
-  .services {
-    font-size: 0.8rem;
-    gap: 0.3rem;
-  }
-  .levels {
-    font-size: 0.82rem;
-  }
-  .box {
-    padding-inline: 0.8rem;
-  }
-  .levels .box,
-  .services .box {
-    padding-inline: 0.1rem;
-  }
-}
-@container (max-width: 16rem) {
-  .services {
-    font-size: 0.66rem;
-    gap: 0.2rem;
-  }
-  .levels {
-    font-size: 0.72rem;
-    gap: 0.25rem;
-  }
-  .roles {
-    font-size: 0.8rem;
-  }
-  .roles .box {
-    padding-inline: 0.5rem;
-    overflow-wrap: anywhere;
-  }
-}
-
-b {
-  font-weight: 700;
-}
-
-.twin {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.twin .band {
-  fill: #f2f5f4;
-  opacity: 0.85;
-}
-.twin .limit {
-  stroke: var(--on-hue);
-  stroke-width: 2;
-  stroke-dasharray: 6 5;
-}
-.twin .pulse {
+/* Schémas joués en boucle, sur huit secondes. */
+app-figure .line {
   fill: none;
-  stroke: var(--on-hue);
-  stroke-width: 3;
+  stroke: var(--night);
   stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: figure-draw 8s linear infinite;
 }
-.twin .today {
-  fill: var(--on-hue);
-  stroke: #f2f5f4;
-  stroke-width: 3;
+app-figure .band {
+  fill: var(--cream);
+  transform-origin: 0 0;
+  animation: figure-band 8s linear infinite;
 }
-.legend {
-  list-style: none;
-  margin: 1rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.45rem;
-  font-size: 0.94rem;
+app-figure .pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: figure-pop 8s linear infinite;
 }
-.legend li {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
+app-figure :is(.track, .arc) {
+  fill: none;
+  stroke: var(--pale);
+  stroke-width: 20;
 }
-.key {
-  flex: none;
-  width: 1.6rem;
-  height: 0.9rem;
+app-figure .arc {
+  stroke: var(--night);
+  stroke-dasharray: 69 100;
+  animation: figure-arc 8s cubic-bezier(0.3, 0, 0.2, 1) infinite;
 }
-.k0 {
-  border-top: 2px dashed var(--on-hue);
-  height: 0;
+app-figure .tick {
+  animation: figure-tick 8s linear infinite;
+  animation-delay: calc(var(--i) * 0.35s);
 }
-.k1 {
-  background: #f2f5f4;
+@keyframes figure-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  62%,
+  to {
+    stroke-dashoffset: 0;
+  }
 }
-.k2 {
-  width: 0.9rem;
-  margin-inline: 0.35rem;
-  border-radius: 50%;
-  background: var(--on-hue);
+@keyframes figure-band {
+  from {
+    transform: scaleX(0);
+  }
+  31%,
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes figure-pop {
+  from,
+  61% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  66% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  70%,
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes figure-arc {
+  from,
+  28% {
+    stroke-dashoffset: 69;
+  }
+  62%,
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes figure-tick {
+  from {
+    opacity: 0.15;
+  }
+  6%,
+  90% {
+    opacity: 1;
+  }
 }

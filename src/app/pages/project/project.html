@@ -1,93 +1,117 @@
 @if (project(); as p) {
-  <article class="wrap">
-    <header class="plate" [attr.data-hue]="p.hue" [style.view-transition-name]="'plate-' + p.slug">
-      <div class="title">
+  <article class="wrap" [attr.data-hue]="p.hue">
+    <header>
+      <app-planet [style.view-transition-name]="'planet-' + p.slug" />
+      <div>
         <h1>{{ p.name }}</h1>
         <p class="pitch">{{ p.pitch[lang()] }}</p>
-        <p class="links">
-          @if (p.demo) {
-            <a [href]="p.demo">{{ ui().projects.demo }}</a>
-          }
-          <a [href]="p.code">{{ ui().projects.code }}</a>
-        </p>
       </div>
-      <app-figure [name]="p.figure" />
+      <p class="links">
+        @if (p.demo) {
+          <a class="pill full" [href]="p.demo">{{ ui().projects.demo }}</a>
+        }
+        <a class="pill" [class.full]="!p.demo" [href]="p.code">{{ ui().projects.code }}</a>
+      </p>
     </header>
 
-    <div class="body">
-      <dl class="facts">
+    <app-gallery [slug]="p.slug" [shots]="study().shots" />
+
+    <div class="details">
+      <div
+        class="tabs"
+        [attr.role]="tabbed() ? 'tablist' : null"
+        [attr.aria-label]="ui().project.details"
+        (keydown.arrowright)="step($event, 1)"
+        (keydown.arrowleft)="step($event, -1)"
+      >
+        @for (id of panels; track id) {
+          <button
+            type="button"
+            [attr.role]="tabbed() ? 'tab' : null"
+            [id]="'tab-' + id"
+            [attr.aria-controls]="id"
+            [attr.aria-selected]="id === panel()"
+            [tabindex]="id === panel() ? 0 : -1"
+            (click)="panel.set(id)"
+          >
+            {{ ui().project[id] }}
+          </button>
+        }
+      </div>
+
+      <div class="panels">
+        @for (id of panels; track id) {
+          <section
+            [id]="id"
+            [class.shown]="id === panel()"
+            [attr.role]="tabbed() ? 'tabpanel' : null"
+            [attr.aria-labelledby]="tabbed() ? 'tab-' + id : null"
+          >
+            <h2>{{ ui().project[id] }}</h2>
+            @switch (id) {
+              @case ('problem') {
+                <p>{{ study().problem[lang()] }}</p>
+                <ul class="numbers">
+                  @for (number of study().numbers; track number.label.en) {
+                    <li>
+                      <b>{{ number.value[lang()] }}</b> {{ number.label[lang()] }}
+                    </li>
+                  }
+                </ul>
+              }
+              @case ('how') {
+                <ol>
+                  @for (step of study().how; track step.en) {
+                    <li>{{ step[lang()] }}</li>
+                  }
+                </ol>
+              }
+              @case ('choices') {
+                @for (choice of study().choices; track choice.title.en) {
+                  <h3>{{ choice.title[lang()] }}</h3>
+                  <p>{{ choice.text[lang()] }}</p>
+                }
+              }
+              @case ('result') {
+                <p>{{ study().result[lang()] }}</p>
+                <h3>{{ ui().project.limits }}</h3>
+                <p>{{ study().limits[lang()] }}</p>
+              }
+            }
+          </section>
+        }
+      </div>
+
+      <dl>
         <div>
           <dt>{{ ui().project.context }}</dt>
-          <dd>{{ p.context[lang()] }}</dd>
+          <dd>{{ study().context[lang()] }}</dd>
         </div>
         <div>
           <dt>{{ ui().project.team }}</dt>
-          <dd>{{ p.team[lang()] }}</dd>
+          <dd>{{ study().team[lang()] }}</dd>
         </div>
         <div>
           <dt>{{ ui().project.stack }}</dt>
-          <dd>{{ p.stack.join(', ') }}</dd>
+          <dd>{{ study().stack.join(', ') }}</dd>
         </div>
       </dl>
-
-      <div class="story">
-        <h2>{{ ui().project.problem }}</h2>
-        <p class="lead">{{ p.problem[lang()] }}</p>
-
-        <h2>{{ ui().project.how }}</h2>
-        <ol>
-          @for (step of p.how; track step.en) {
-            <li>{{ step[lang()] }}</li>
-          }
-        </ol>
-
-        <h2>{{ ui().project.choices }}</h2>
-        @for (choice of p.choices; track choice.title.en) {
-          <h3>{{ choice.title[lang()] }}</h3>
-          <p>{{ choice.text[lang()] }}</p>
-        }
-
-        <h2>{{ ui().project.result }}</h2>
-        <p>{{ p.result[lang()] }}</p>
-
-        <h2>{{ ui().project.limits }}</h2>
-        <p>{{ p.limits[lang()] }}</p>
-      </div>
     </div>
 
-    @if (p.shots.length) {
-      <section class="shots">
-        <h2>{{ ui().project.shots }}</h2>
-        <p class="note">{{ ui().project.shotsNote }}</p>
-        <div class="grid" [class.single]="p.shots.length === 1">
-          @for (s of p.shots; track s.src; let i = $index) {
-            <figure>
-              <button
-                type="button"
-                (click)="viewer.open(p.shots, i)"
-                [attr.aria-label]="ui().viewer.open + ', ' + s.caption[lang()]"
-              >
-                <img
-                  [src]="s.src"
-                  [width]="s.width"
-                  [height]="s.height"
-                  [alt]="s.caption[lang()]"
-                  loading="lazy"
-                />
-              </button>
-              <figcaption>{{ s.caption[lang()] }}</figcaption>
-            </figure>
-          }
-        </div>
-      </section>
-    }
-
-    <nav class="next" [attr.aria-label]="ui().project.next">
-      <a [routerLink]="language.home()" fragment="projects">{{ ui().project.all }}</a>
-      <a class="big" [routerLink]="language.projectUrl(next().slug)"
-        ><span>{{ ui().project.next }}</span
-        >{{ next().name }}</a
+    <nav [attr.aria-label]="ui().project.all">
+      <a
+        [attr.data-hue]="neighbours().previous.hue"
+        [attr.aria-label]="ui().project.previous + ', ' + neighbours().previous.name"
+        [routerLink]="language.projectUrl(neighbours().previous.slug)"
+        ><app-planet />{{ neighbours().previous.name }}</a
       >
+      <a [routerLink]="language.home()" fragment="projects">{{ ui().project.all }}</a>
+      <a
+        [attr.data-hue]="neighbours().next.hue"
+        [attr.aria-label]="ui().project.next + ', ' + neighbours().next.name"
+        [routerLink]="language.projectUrl(neighbours().next.slug)"
+        >{{ neighbours().next.name }}<app-planet
+      /></a>
     </nav>
   </article>
 } @else {

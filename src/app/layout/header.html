@@ -1,0 +1,103 @@
+<a class="skip" [routerLink]="[]" fragment="main">{{ ui().skip }}</a>
+<header class="wrap">
+  <a class="name" [class.home]="language.isHome()" [routerLink]="language.home()" (click)="close()"
+    >Radhwen Trabelsi</a
+  >
+  @if (active(); as id) {
+    <span class="here" aria-hidden="true">{{ ui().nav[id] }}</span>
+  }
+  <button
+    class="toggle"
+    type="button"
+    aria-controls="menu"
+    [attr.aria-expanded]="open()"
+    (click)="open.set(!open())"
+  >
+    {{ open() ? ui().viewer.close : ui().menu }}
+  </button>
+
+  <div id="menu" class="menu" [class.open]="open()">
+    <nav #nav>
+      <span
+        class="mark"
+        aria-hidden="true"
+        [style.translate]="left() + 'px'"
+        [style.width.px]="width()"
+      ></span>
+      @for (id of sections; track id) {
+        <a
+          [routerLink]="language.home()"
+          [fragment]="id"
+          [class.active]="id === active()"
+          [attr.aria-current]="id === active() ? 'true' : null"
+          (click)="close()"
+          >{{ ui().nav[id] }}</a
+        >
+      }
+    </nav>
+
+    <div class="tools">
+      <div class="languages" [class.open]="choosing()">
+        <button
+          type="button"
+          class="round"
+          aria-controls="languages"
+          [attr.aria-expanded]="choosing()"
+          [attr.aria-label]="ui().languages + ', ' + ui().name"
+          (click)="choosing.set(!choosing())"
+        >
+          {{ language.current() }}
+        </button>
+        <ul id="languages">
+          @for (version of language.versions(); track version.lang) {
+            <li>
+              <a
+                [routerLink]="version.url"
+                [attr.hreflang]="version.lang"
+                [attr.lang]="version.lang"
+                [attr.aria-current]="version.lang === language.current() ? 'true' : null"
+                (click)="close()"
+                >{{ version.name }}</a
+              >
+            </li>
+          }
+        </ul>
+      </div>
+      <button
+        type="button"
+        class="round"
+        [attr.aria-label]="theme.dark() ? ui().lightMode : ui().darkMode"
+        [title]="theme.dark() ? ui().lightMode : ui().darkMode"
+        (click)="theme.toggle()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          @if (theme.dark()) {
+            <circle cx="12" cy="12" r="5" />
+            <path
+              class="rays"
+              d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"
+            />
+          } @else {
+            <path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z" />
+          }
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="round"
+        [attr.aria-label]="motion.on() ? ui().pause : ui().play"
+        [title]="motion.on() ? ui().pause : ui().play"
+        (click)="motion.toggle()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          @if (motion.on()) {
+            <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+          } @else {
+            <path d="M7 3.5v17L21 12z" />
+          }
+        </svg>
+      </button>
+      <a class="pill full" [href]="links.cv[language.current()]" download>{{ ui().cv }}</a>
+    </div>
+  </div>
+</header>

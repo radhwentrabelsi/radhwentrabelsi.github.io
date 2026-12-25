@@ -1,0 +1,190 @@
+/** Textes de l'interface. L'anglais fixe les clés : chaque autre langue doit toutes les remplir. */
+export const en = {
+  name: 'English',
+  title: 'Radhwen Trabelsi, software engineering student',
+  description:
+    'Portfolio of Radhwen Trabelsi, software engineering student at IIT Sfax, 1st of 156. Machine learning, microservices and full-stack projects.',
+  skip: 'Skip to content',
+  menu: 'Menu',
+  languages: 'Language',
+  darkMode: 'Dark mode',
+  lightMode: 'Light mode',
+  pause: 'Pause the animations',
+  play: 'Play the animations',
+  cv: 'Download CV',
+  nav: {
+    certificates: 'Certificates',
+    projects: 'Projects',
+    skills: 'Skills',
+    studies: 'Studies',
+    path: 'Path',
+    contact: 'Contact',
+  },
+  hero: {
+    role: 'Software engineering student, IIT Sfax',
+    intro:
+      'I build complete applications, from the database to the interface, and I back them with automated tests.',
+    seeking: 'Looking for an engineering degree programme, autumn 2027',
+    next: 'Before that, a final-year internship at Sopra HR Software, from February 2027. I speak Arabic, French (C1) and English (B2).',
+    portrait: 'Portrait of Radhwen Trabelsi',
+    orbit: 'My nine projects, in orbit. Pick one.',
+  },
+  ranking: {
+    intro: 'This page is sorting my second-year class: 156 students, one bar each.',
+    me: 'I am the orange one.',
+    note: 'The other heights are made up.',
+    choose: 'Sorting algorithm',
+    algorithms: ['Quicksort', 'Merge sort', 'Heapsort', 'Insertion sort'],
+    comparisons: 'comparisons',
+    moves: 'moves',
+    place: 'me, ',
+    first: '1st of 156, with 17.97/20',
+    chart:
+      '156 bars on the horizon of a planet, put in order by a sorting algorithm. The orange one ends up first.',
+  },
+  certificates: {
+    title: 'Certificates',
+    help: 'Pick one to read it in full size.',
+    exam: 'Exam passed',
+    course: 'Course completed',
+    number: 'certificate',
+  },
+  projects: {
+    title: 'Projects',
+    read: 'Read the case study',
+    code: 'View the code',
+    demo: 'Try the live app',
+  },
+  skills: {
+    title: 'Skills, and where I used them',
+    help: 'Each planet is a project whose code you can open.',
+    skill: 'Skill',
+    all: 'Everything I work with',
+  },
+  studies: {
+    title: 'What I study',
+    intro:
+      'A three-year degree, 180 ECTS credits. Here is every course in the official programme, grouped by field. The bigger the planet, the more credits.',
+    note: 'Courses in italics belong to the third year, in progress.',
+    plan: 'Official study plan (PDF)',
+  },
+  path: {
+    title: 'Path',
+    intro:
+      'Before software, I worked in offices, following orders, deliveries and invoices. Now I build the tools that do that work.',
+    work: 'Experience',
+    education: 'Education',
+    languages: 'Languages',
+    skills: ['Listening', 'Reading', 'Speaking', 'Conversation', 'Writing'],
+    native: 'Arabic is my mother tongue.',
+    scale: 'European scale, from A1 (beginner) to C2 (mastery).',
+  },
+  contact: {
+    title: 'Contact',
+    text: 'For an admission file, an interview or a question about a project, write to me. I answer in French or English.',
+    letters:
+      'Three of my teachers, in artificial intelligence, networks and French, have written recommendation letters for me. I send them on request.',
+    cv: 'My CV as a PDF',
+  },
+  project: {
+    details: 'The project in detail',
+    problem: 'The problem',
+    how: 'How it works',
+    choices: 'Choices I made',
+    result: 'Result',
+    limits: 'What I would improve',
+    context: 'Context',
+    team: 'Team',
+    stack: 'Built with',
+    screens: 'Screens',
+    diagram: 'Animated diagram',
+    note: 'The interface is in French. All data shown is fictional.',
+    previous: 'Previous project',
+    next: 'Next project',
+    all: 'All projects',
+  },
+  viewer: { previous: 'Previous', next: 'Next', close: 'Close', open: 'Enlarge' },
+  notFound: {
+    title: 'This page does not exist',
+    text: 'The address may have changed. All the projects are on the home page.',
+    link: 'Go to the home page',
+  },
+  /** Les schémas animés : une entrée par projet. */
+  figures: {
+    medtwin: {
+      alt: 'The resting heart rate of one patient over 14 days leaves its usual range while staying under the fixed threshold, and the doctor is warned.',
+      limit: 'Fixed threshold, 100: silent',
+      normal: 'Learned normal, 58 to 66',
+      alert: '78: doctor warned',
+    },
+    'zero-fuite': {
+      alt: 'A booking made 180 days ahead goes into the model, which answers with a 69% risk of cancellation.',
+      booking: ['City hotel', 'Booked 180 days ahead', 'January, 3 nights', '2 adults'],
+      risk: 'risk of cancellation',
+    },
+    medibook: {
+      alt: 'One booking travels through the React interface, the API gateway and four services, each with its own database.',
+      react: 'React interface',
+      gateway: 'API gateway',
+      names: ['Patients', 'Doctors', 'Visits', 'Billing'],
+      trip: [
+        'The patient books a slot',
+        'The gateway finds the service',
+        'Visits takes the booking',
+        'Does this patient exist?',
+        'Slot free? Reserved',
+        'Visit saved',
+        'Booked',
+        'Visit over, invoice issued',
+      ],
+    },
+    'data-transformer': {
+      alt: 'A record goes through four rules, one after the other, and comes out clean.',
+      names: ['Rename a field', 'Join two fields', 'Uppercase', 'Reformat a date'],
+      since: 'since',
+      name: 'name',
+      date: 'September 2024',
+    },
+    edumanager: {
+      alt: 'Four roles, each with their own workspace, share one Oracle database.',
+      names: [
+        ['Principal', 'years, accounts, figures'],
+        ['Administrator', 'enrolments, classes'],
+        ['Teacher', 'grades by term'],
+        ['Finance', 'payments, fees'],
+      ],
+    },
+    vulntrack: {
+      alt: 'Days allowed to fix a flaw: 180 for a low severity, 90 for medium, 30 for high, 7 for critical.',
+      title: 'Days allowed to fix a flaw',
+      names: ['Low', 'Medium', 'High', 'Critical'],
+      states: ['Open', 'In progress', 'Fixed'],
+    },
+    skillup: {
+      alt: 'One question gets an answer at three levels, then becomes a study task.',
+      question: ['What is', 'a hash table?'],
+      names: ['Beginner', 'Intermediate', 'Advanced'],
+      task: 'Saved as a study task',
+    },
+    techshop: {
+      alt: 'An item sold for 1,190 dinars, tax included: 1,000 net, 190 of VAT and 1 of stamp duty, so 1,191 dinars to pay.',
+      sale: ['One item sold for', '1,190 dinars, tax included'],
+      lines: [
+        ['Net price', '1,000.000'],
+        ['VAT, 19%', '190.000'],
+        ['Stamp duty', '1.000'],
+      ],
+      total: ['To pay', '1,191.000 TND'],
+    },
+    'iit-clubs': {
+      alt: 'A club leader proposes an event, an administrator approves it, then students can sign up.',
+      steps: [
+        ['Club leader', 'proposes an event'],
+        ['Administrator', 'approves it'],
+        ['Published', 'students sign up'],
+      ],
+    },
+  },
+};
+
+export type Ui = typeof en;

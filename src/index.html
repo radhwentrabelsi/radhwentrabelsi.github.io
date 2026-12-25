@@ -17,16 +17,44 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="fonts/martian-mono-latin-standard-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <script>
-      // Posé avant l'affichage pour éviter un flash clair en mode sombre.
+      // Posé avant l'affichage, pour éviter un flash clair ou un début d'animation.
       (function () {
-        var t;
-        try {
-          t = localStorage.getItem('theme');
-        } catch (e) {}
-        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = t;
+        function saved(key, query, yes, no) {
+          var value;
+          try {
+            value = localStorage.getItem(key);
+          } catch (e) {}
+          return value || (matchMedia(query).matches ? yes : no);
+        }
+        var data = document.documentElement.dataset;
+        data.theme = saved('theme', '(prefers-color-scheme: dark)', 'dark', 'light');
+        data.motion = saved('motion', '(prefers-reduced-motion: reduce)', 'off', 'on');
       })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Radhwen Trabelsi",
+        "url": "https://radhwentrabelsi.github.io/",
+        "image": "https://radhwentrabelsi.github.io/portrait.webp",
+        "jobTitle": "Software engineering student",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "International Institute of Technology, Sfax"
+        },
+        "address": { "@type": "PostalAddress", "addressLocality": "Sfax", "addressCountry": "TN" },
+        "knowsLanguage": ["ar", "fr", "en"],
+        "sameAs": ["https://github.com/RadhwenT", "https://www.linkedin.com/in/radhwen-trabelsi"]
+      }
     </script>
   </head>
   <body>

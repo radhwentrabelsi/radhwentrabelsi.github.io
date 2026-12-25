@@ -1,0 +1,61 @@
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+/* La légende est posée sur la planète, sous l'horizon : les barres montent dès le premier écran. */
+.ground {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  margin-top: calc(-1 * min(3.6vw, 4.5rem));
+  text-align: center;
+}
+p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.42;
+}
+.count {
+  margin-top: 0.2rem;
+  font: 400 0.8rem/1.5 var(--mono);
+  letter-spacing: -0.03em;
+}
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.pill {
+  min-height: 2.6rem;
+  padding: 0 0.9rem;
+  font: 650 0.82rem/1 var(--mono);
+  letter-spacing: -0.04em;
+}
+.zone {
+  position: relative;
+  flex: 1 0 clamp(15.5rem, 21.5vw, 21rem);
+  max-height: 25rem;
+  touch-action: pan-y;
+}
+canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.3rem;
+  background: var(--bar-me);
+  color: var(--night);
+  font: 750 0.92rem/1 var(--mono);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  pointer-events: none;
+}

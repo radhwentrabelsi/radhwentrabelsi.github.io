@@ -1,10 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { SKILLS, TOOLKIT } from '../../content/profile';
 import { PROJECTS } from '../../content/projects';
+import { SKILLS, TOOLKIT } from '../../content/skills';
 import { Language } from '../../core/language';
+import { Planet } from '../../motion/planet';
 
 @Component({
   selector: 'app-skills',
+  imports: [Planet],
   styleUrl: './skills.css',
   template: `
     <h2>{{ ui().skills.title }}</h2>
@@ -30,9 +32,8 @@ import { Language } from '../../core/language';
               <th scope="row">{{ skill.name[lang()] }}</th>
               @for (p of projects; track p.slug) {
                 @if (skill.projects.includes(p.slug)) {
-                  <td>
-                    <span class="dot" [attr.data-hue]="p.hue"></span
-                    ><span class="project">{{ p.name }}</span>
+                  <td [attr.data-hue]="p.hue">
+                    <app-planet /><span class="project">{{ p.name }}</span>
                   </td>
                 } @else {
                   <td class="none"></td>
@@ -43,8 +44,9 @@ import { Language } from '../../core/language';
         </tbody>
       </table>
     </div>
+
     <h3 class="sub">{{ ui().skills.all }}</h3>
-    <dl class="toolkit">
+    <dl>
       @for (group of toolkit; track group.name.en) {
         <div>
           <dt>{{ group.name[lang()] }}</dt>

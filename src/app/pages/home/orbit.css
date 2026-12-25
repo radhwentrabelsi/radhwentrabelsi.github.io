@@ -1,0 +1,123 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.system {
+  position: relative;
+  aspect-ratio: 720 / 420;
+  container-type: inline-size;
+}
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+ellipse {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.24;
+  stroke-width: 1.5;
+}
+
+/* Le soleil, au centre : un clic passe du jour à la nuit. */
+.sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 14cqw;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe9b8 0 34%, #ffcf7a 35% 62%, #ffb347 63%);
+  box-shadow: 0 0 5rem 1.4rem var(--glow);
+  transition: scale 0.3s;
+}
+.sun::before {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  border: 0.9cqw solid #ffb347;
+  opacity: 0.4;
+  animation: breathe 4s ease-in-out infinite alternate;
+}
+.sun:hover {
+  scale: 1.07;
+}
+@keyframes breathe {
+  to {
+    transform: scale(1.16);
+    opacity: 0.12;
+  }
+}
+
+.planet {
+  --size: max(7.4cqw, 2.4rem);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius: 50%;
+  text-decoration: none;
+}
+app-planet {
+  width: 74%;
+  height: 74%;
+  margin: 13%;
+  transform: rotate(var(--light)) scale(var(--scale));
+}
+.planet.on::before {
+  content: '';
+  position: absolute;
+  inset: -4%;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+.label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.5rem);
+  z-index: 1;
+  translate: -50% 0;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.3rem;
+  background: var(--ink);
+  color: var(--bg);
+  font: 700 0.8rem/1 var(--mono);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.on .label {
+  opacity: 1;
+}
+.on {
+  z-index: 4 !important;
+}
+/* Près des bords, l'étiquette s'aligne sur la planète pour rester à l'écran. */
+.left .label {
+  left: 0;
+  translate: 0 0;
+}
+.right .label {
+  left: auto;
+  right: 0;
+  translate: 0 0;
+}
+p {
+  min-height: 3em;
+  margin: 0.4rem auto 0;
+  max-width: 34rem;
+  color: var(--soft);
+  font-size: 1rem;
+  text-align: center;
+  text-wrap: balance;
+}

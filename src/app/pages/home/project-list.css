@@ -1,85 +1,154 @@
-/* Quatre projets en pleine largeur, puis une rangée de deux, puis une rangée de trois. */
-.plates {
+.planets {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3.5rem 2.5rem;
+  margin-top: 2.5rem;
 }
-.plate {
+article {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 1.6rem;
-  padding: clamp(1.4rem, 3vw, 2.25rem);
+  align-items: center;
+  text-align: center;
+  min-width: 0;
 }
-.plate:nth-child(n + 5) {
-  grid-column: span 3;
+/* Chaque planète flotte à son rythme, avec une lune qui tourne autour. */
+.world {
+  position: relative;
+  width: min(22rem, 100%);
+  animation: float 7s ease-in-out calc(var(--i) * -1.9s) infinite alternate;
 }
-.plate:nth-child(n + 7) {
-  grid-column: span 2;
+app-figure {
+  z-index: 1;
+}
+.moon {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 9%;
+  aspect-ratio: 1;
+  margin: -4.5%;
+  border-radius: 50%;
+  background: var(--hue);
+  box-shadow: inset -0.5rem -0.25rem 0 var(--shade);
+  animation: moon 14s linear calc(var(--i) * -3.3s) infinite;
+}
+@keyframes float {
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
+/* Une orbite aplatie et penchée : devant la planète, puis derrière elle. */
+@keyframes moon {
+  0% {
+    transform: rotate(-20deg) translateX(640%) rotate(20deg);
+    z-index: 2;
+  }
+  12.5% {
+    transform: rotate(-20deg) translate(453%, 215%) rotate(20deg) scale(1.12);
+    z-index: 2;
+  }
+  25% {
+    transform: rotate(-20deg) translate(0, 304%) rotate(20deg) scale(1.18);
+    z-index: 2;
+  }
+  37.5% {
+    transform: rotate(-20deg) translate(-453%, 215%) rotate(20deg) scale(1.12);
+    z-index: 2;
+  }
+  50% {
+    transform: rotate(-20deg) translateX(-640%) rotate(20deg);
+    z-index: 0;
+  }
+  62.5% {
+    transform: rotate(-20deg) translate(-453%, -215%) rotate(20deg) scale(0.88);
+    z-index: 0;
+  }
+  75% {
+    transform: rotate(-20deg) translate(0, -304%) rotate(20deg) scale(0.82);
+    z-index: 0;
+  }
+  87.5% {
+    transform: rotate(-20deg) translate(453%, -215%) rotate(20deg) scale(0.88);
+    z-index: 0;
+  }
+  100% {
+    transform: rotate(-20deg) translateX(640%) rotate(20deg);
+    z-index: 0;
+  }
 }
 
 h3 {
-  margin: 0;
-  font-size: clamp(1.7rem, 2.6vw, 2.25rem);
-  line-height: 1.05;
-  font-weight: 750;
-  font-stretch: 112%;
+  margin: 1.4rem 0 0.5rem;
+  font: 750 1.4rem/1.15 var(--mono);
+  letter-spacing: -0.04em;
 }
-.pitch {
-  margin: 0.9rem 0 0;
-  font-size: 1.28rem;
-  line-height: 1.4;
+h3 a {
+  text-decoration: none;
+}
+/* Le lien du titre couvre toute la carte. */
+h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 1.5rem;
+}
+h3 a:focus-visible {
+  outline: none;
+}
+h3 a:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 6px;
+}
+p {
+  margin: 0;
+  max-width: 23rem;
 }
 .detail {
-  margin: 0.9rem 0 0;
+  margin-top: 0.5rem;
+  color: var(--soft);
+  font-size: 0.95rem;
 }
 .links {
-  margin: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.6rem;
-  font-weight: 650;
+  justify-content: center;
+  gap: 0 1.4rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-weight: 700;
+}
+.links > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.links span {
+  text-decoration: underline 2px;
+  text-underline-offset: 0.22em;
+}
+article:hover .links span {
+  text-decoration-thickness: 4px;
 }
 .links a {
-  padding-block: 0.6rem;
-}
-/* Dans une rangée, les schémas et les liens s'alignent d'une carte à l'autre. */
-app-figure {
-  margin-top: auto;
+  position: relative;
+  z-index: 3;
 }
 
-.plate:nth-child(-n + 4) {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template: 'text figure' auto 'links figure' 1fr / minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1.5rem 3.5rem;
-  padding: clamp(1.4rem, 3.6vw, 3rem);
-}
-.plate:nth-child(-n + 4) .text {
-  grid-area: text;
-}
-.plate:nth-child(-n + 4) .links {
-  grid-area: links;
-  align-self: end;
-}
-.plate:nth-child(-n + 4) app-figure {
-  grid-area: figure;
-  margin: 0;
-  align-self: center;
-}
-
-/* Téléphone et tablette : toutes les cartes sont identiques, texte, schéma, liens. */
 @media (max-width: 64rem) {
-  .plates {
-    gap: 1rem;
+  .planets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .plate:nth-child(n) {
-    grid-column: 1 / -1;
-    display: flex;
-    gap: 1.4rem;
-    padding: clamp(1.4rem, 4vw, 2.25rem);
+}
+@media (max-width: 44rem) {
+  .planets {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
   }
-  .plate:nth-child(n) .links,
-  .plate:nth-child(n) app-figure {
-    align-self: stretch;
+  .world {
+    width: min(19rem, 86%);
   }
 }

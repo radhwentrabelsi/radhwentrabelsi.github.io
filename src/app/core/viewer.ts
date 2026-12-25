@@ -1,11 +1,13 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { Text } from './language';
+import { Text } from '../content/text';
 
 export interface Picture {
   src: string;
   width: number;
   height: number;
   caption: Text;
+  /** Une deuxième ligne sous le titre : qui, quand, quoi. */
+  detail?: Text;
 }
 
 /** L'image ouverte en grand, et la série à laquelle elle appartient. */

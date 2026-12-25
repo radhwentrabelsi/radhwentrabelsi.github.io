@@ -4,37 +4,38 @@ import { PROJECTS } from '../../content/projects';
 import { Language } from '../../core/language';
 import { Figure } from '../../figures/figure';
 
+/** Une planète par projet, avec son fonctionnement animé ; toute la carte mène à l'étude de cas. */
 @Component({
   selector: 'app-project-list',
   imports: [RouterLink, Figure],
   styleUrl: './project-list.css',
   template: `
     <h2>{{ ui().projects.title }}</h2>
-    <div class="plates">
-      @for (p of projects; track p.slug) {
-        <article
-          class="plate"
-          [attr.data-hue]="p.hue"
-          [style.view-transition-name]="'plate-' + p.slug"
-        >
-          <div class="text">
-            <h3>{{ p.name }}</h3>
-            <p class="pitch">{{ p.pitch[lang()] }}</p>
-            <p class="detail">{{ p.detail[lang()] }}</p>
+    <div class="planets">
+      @for (project of projects; track project.slug) {
+        <article [attr.data-hue]="project.hue" [style.--i]="$index">
+          <div class="world" aria-hidden="true">
+            <i class="moon" [attr.data-hue]="projects[($index + 4) % projects.length].hue"></i>
+            <app-figure
+              [slug]="project.slug"
+              [style.view-transition-name]="'planet-' + project.slug"
+            />
           </div>
-          <app-figure [name]="p.figure" />
+          <h3>
+            <a [routerLink]="language.projectUrl(project.slug)">{{ project.name }}</a>
+          </h3>
+          <p>{{ project.pitch[lang()] }}</p>
+          <p class="detail">{{ project.detail[lang()] }}</p>
           <p class="links">
-            <a
-              [routerLink]="language.projectUrl(p.slug)"
-              [attr.aria-label]="ui().projects.read + ', ' + p.name"
-              >{{ ui().projects.read }}</a
-            >
-            @if (p.demo) {
-              <a [href]="p.demo">{{ ui().projects.demo }}</a>
+            <span aria-hidden="true">{{ ui().projects.read }}</span>
+            @if (project.demo) {
+              <a [href]="project.demo">{{ ui().projects.demo }}</a>
             } @else {
-              <a [href]="p.code" [attr.aria-label]="ui().projects.code + ', ' + p.name">{{
-                ui().projects.code
-              }}</a>
+              <a
+                [href]="project.code"
+                [attr.aria-label]="ui().projects.code + ', ' + project.name"
+                >{{ ui().projects.code }}</a
+              >
             }
           </p>
         </article>

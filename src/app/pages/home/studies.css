@@ -1,64 +1,79 @@
-.intro {
-  margin: 0 0 2.5rem;
-  max-width: 52ch;
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
-  line-height: 1.45;
-}
-dl {
-  margin: 0;
-}
-dl > div {
-  display: grid;
-  grid-template-columns: 17rem minmax(0, 1fr);
-  gap: 0.5rem 2.5rem;
-  padding-block: 1.4rem;
-  border-top: 1px solid var(--line);
-}
-dt {
-  font-weight: 700;
-  font-size: 1.28rem;
-  line-height: 1.3;
-}
-dd {
-  margin: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 5.5rem;
-  align-items: center;
-  gap: 0.7rem 1rem;
-}
-.bar {
-  height: 1.5rem;
-  background: var(--ink);
-}
-.ects {
-  font-weight: 700;
-  white-space: nowrap;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
 ul {
-  grid-column: 1 / -1;
   list-style: none;
   margin: 0;
   padding: 0;
-  max-width: 74ch;
 }
-li {
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 3rem;
+}
+.fields > li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1.5rem;
+}
+app-planet {
+  width: calc(7rem * var(--size));
+  height: calc(7rem * var(--size));
+  margin: 0 auto;
+  rotate: 35deg;
+}
+h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  font-weight: 750;
+}
+.ects {
+  margin: 0.15rem 0 0.4rem;
+  color: var(--accent);
+  font: 700 0.92rem/1.4 var(--mono);
+  letter-spacing: -0.03em;
+}
+.courses {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.courses li {
   display: inline;
 }
-li:not(:last-child)::after {
+.courses li:not(:last-child)::after {
   content: ', ';
   font-style: normal;
 }
 .current {
   font-style: italic;
 }
-.note {
-  margin: 0.6rem 0 0;
-  color: var(--mute);
+/* La dernière case de la grille : la légende et le document officiel. */
+.fields > .note {
+  display: block;
+  align-self: center;
+  color: var(--soft);
 }
+.note p {
+  margin: 0;
+}
+.note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+
 @media (max-width: 64rem) {
-  dl > div {
+  .fields {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 40rem) {
+  .fields > li {
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+  app-planet {
+    width: calc(3.6rem * var(--size));
+    height: calc(3.6rem * var(--size));
   }
 }

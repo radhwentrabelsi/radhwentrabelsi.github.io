@@ -1,0 +1,75 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--sky);
+  view-transition-name: sky;
+}
+canvas {
+  position: absolute;
+  left: -20px;
+  top: -20px;
+  transition: translate 0.8s ease-out;
+}
+.twinkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--star);
+  animation: twinkle 3.6s ease-in-out infinite alternate;
+}
+.far {
+  position: absolute;
+  overflow: visible;
+  animation: drift 46s ease-in-out infinite alternate;
+}
+.one {
+  right: -11rem;
+  bottom: -7rem;
+  width: clamp(20rem, 38vw, 36rem);
+}
+.two {
+  left: -6rem;
+  top: 38%;
+  width: clamp(9rem, 16vw, 15rem);
+  animation-duration: 34s;
+  animation-direction: alternate-reverse;
+}
+.one .body {
+  fill: var(--far-1);
+}
+.one .shade {
+  fill: var(--far-1-shade);
+}
+.one .spot {
+  fill: var(--far-1-spot);
+}
+.one .ring {
+  fill: none;
+  stroke: var(--far-1-shade);
+  stroke-width: 10;
+}
+.two .body {
+  fill: var(--far-2);
+}
+.two .shade {
+  fill: var(--far-2-shade);
+}
+.two .spot {
+  fill: var(--far-2-spot);
+}
+@keyframes drift {
+  from {
+    transform: translate(-70px, 24px);
+  }
+  to {
+    transform: translate(90px, -24px);
+  }
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.1;
+  }
+}
