@@ -29,38 +29,6 @@ export interface Step {
 /** Stages et emplois, du plus récent au plus ancien. */
 export const WORK: Step[] = [
   {
-    when: t(
-      'From February 2027',
-      'À partir de février 2027',
-      'Da febbraio 2027',
-      'Ab Februar 2027',
-      'Desde febrero de 2027',
-    ),
-    title: t(
-      'Final-year intern, Sopra HR Software',
-      'Stagiaire de fin d’études, Sopra HR Software',
-      'Tirocinante di fine studi, Sopra HR Software',
-      'Praktikant für die Abschlussarbeit, Sopra HR Software',
-      'Becario de fin de estudios, Sopra HR Software',
-    ),
-    text: t(
-      'Design and development of a multi-agent AI system around HR Access, a human resources management solution. Team of two students, supervised by an engineer.',
-      'Conception et développement d’un système multi-agents IA autour de HR Access, une solution de gestion des ressources humaines. Équipe de deux étudiants, encadrée par un ingénieur.',
-      'Progettazione e sviluppo di un sistema multi-agente di IA intorno a HR Access, una soluzione per la gestione delle risorse umane. Squadra di due studenti, seguita da un ingegnere.',
-      'Konzeption und Entwicklung eines KI-Multi-Agenten-Systems rund um HR Access, eine Lösung für das Personalmanagement. Team aus zwei Studierenden, betreut von einem Ingenieur.',
-      'Diseño y desarrollo de un sistema multiagente de IA en torno a HR Access, una solución de gestión de recursos humanos. Equipo de dos estudiantes, supervisado por un ingeniero.',
-    ),
-    points: [
-      t(
-        'Specialised agents that look up the documentation before answering (retrieval-augmented generation, RAG).',
-        'Des agents spécialisés qui consultent la documentation avant de répondre (génération augmentée par la recherche, RAG).',
-        'Agenti specializzati che consultano la documentazione prima di rispondere (generazione aumentata dal recupero, RAG).',
-        'Spezialisierte Agenten, die vor der Antwort in der Dokumentation nachschlagen (Retrieval-Augmented Generation, RAG).',
-        'Agentes especializados que consultan la documentación antes de responder (generación aumentada por recuperación, RAG).',
-      ),
-    ],
-  },
-  {
     when: t('August 2026', 'Août 2026', 'Agosto 2026', 'August 2026', 'Agosto de 2026'),
     title: t(
       'Full-stack developer intern, VERMEG, Tunis',

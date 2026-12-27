@@ -26,7 +26,7 @@ export const de: Ui = {
     intro:
       'Ich entwickle vollständige Anwendungen, von der Datenbank bis zur Oberfläche, und prüfe sie mit automatisierten Tests.',
     seeking: 'Ich suche ein Ingenieurstudium auf Masterniveau, Herbst 2027',
-    next: 'Davor ein Abschlusspraktikum bei Sopra HR Software, ab Februar 2027. Ich spreche Arabisch, Französisch (C1) und Englisch (B2).',
+    next: 'Davor suche ich ein Abschlusspraktikum ab Februar 2027. Ich spreche Arabisch, Französisch (C1) und Englisch (B2).',
     portrait: 'Porträt von Radhwen Trabelsi',
     orbit: 'Meine neun Projekte, auf ihren Umlaufbahnen. Einfach eines auswählen.',
   },

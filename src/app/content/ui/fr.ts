@@ -26,7 +26,7 @@ export const fr: Ui = {
     intro:
       'Je construis des applications complètes, de la base de données à l’interface, et je les vérifie avec des tests automatisés.',
     seeking: 'Je cherche un cycle ingénieur, rentrée 2027',
-    next: 'Avant cela, un stage de fin d’études chez Sopra HR Software, dès février 2027. Je parle arabe, français (C1) et anglais (B2).',
+    next: 'Avant cela, je cherche un stage de fin d’études à partir de février 2027. Je parle arabe, français (C1) et anglais (B2).',
     portrait: 'Portrait de Radhwen Trabelsi',
     orbit: 'Mes neuf projets, en orbite. Choisissez-en un.',
   },

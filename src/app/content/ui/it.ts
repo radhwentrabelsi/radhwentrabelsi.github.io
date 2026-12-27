@@ -26,7 +26,7 @@ export const it: Ui = {
     intro:
       'Creo applicazioni complete, dal database all’interfaccia, e le verifico con test automatici.',
     seeking: 'Cerco una laurea magistrale in ingegneria, autunno 2027',
-    next: 'Prima, un tirocinio di fine studi presso Sopra HR Software, da febbraio 2027. Parlo arabo, francese (C1) e inglese (B2).',
+    next: 'Prima, cerco un tirocinio di fine studi da febbraio 2027. Parlo arabo, francese (C1) e inglese (B2).',
     portrait: 'Ritratto di Radhwen Trabelsi',
     orbit: 'I miei nove progetti, in orbita. Basta sceglierne uno.',
   },

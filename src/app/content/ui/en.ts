@@ -25,7 +25,7 @@ export const en = {
     intro:
       'I build complete applications, from the database to the interface, and I back them with automated tests.',
     seeking: 'Looking for an engineering degree programme, autumn 2027',
-    next: 'Before that, a final-year internship at Sopra HR Software, from February 2027. I speak Arabic, French (C1) and English (B2).',
+    next: 'Before that, I am looking for a final-year internship from February 2027. I speak Arabic, French (C1) and English (B2).',
     portrait: 'Portrait of Radhwen Trabelsi',
     orbit: 'My nine projects, in orbit. Pick one.',
   },
